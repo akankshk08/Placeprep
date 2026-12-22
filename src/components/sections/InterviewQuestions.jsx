@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { MessageSquare, ChevronDown, ChevronUp, Search, Copy, CheckCheck, ExternalLink, Code2, Brain, Users, Cpu, Plus, RefreshCw, Layers } from 'lucide-react';
+import { MessageSquare, ChevronDown, ChevronUp, Search, Copy, CheckCheck, ExternalLink, Code2, Brain, Users, Cpu, Plus, RefreshCw, Layers, Inbox } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import LoadingSection from '../ui/LoadingSection';
 import ErrorSection from '../ui/ErrorSection';
@@ -7,7 +7,7 @@ import { fetchSection, fetchMoreQuestions } from '../../api/gemini';
 import BookmarkButton from '../ui/BookmarkButton';
 
 const diffColor = { Easy: 'badge-low', Medium: 'badge-medium', Hard: 'badge-high' };
-const freqColor = { 'Very Common': 'badge-high', 'Common': 'badge-medium', 'Rare': 'badge-low' };
+const freqColor = { 'Very Common': 'badge-neutral', 'Common': 'badge-neutral', 'Rare': 'badge-neutral' };
 
 function QCard({ q, index }) {
   const [open, setOpen] = useState(false);
@@ -20,18 +20,19 @@ function QCard({ q, index }) {
   };
 
   return (
-    <div className="question-card" style={{ position: 'relative', marginBottom: 20 }}>
-      <div style={{ position: 'absolute', top: -10, left: 16, width: 22, height: 22, borderRadius: '50%', background: 'var(--accent)', color: '#fff', fontSize: '0.65rem', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1 }}>
-        {index + 1}
-      </div>
-
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
-        <p className="question-text" style={{ flex: 1, paddingTop: 4, fontSize: '0.93rem', lineHeight: 1.6 }}>{q.question}</p>
-        <div style={{ display: 'flex', gap: 5, flexShrink: 0, flexWrap: 'wrap', justifyContent: 'flex-end', alignItems: 'center' }}>
+    <div className="question-card">
+      <div className="question-head">
+        <div style={{ display: 'flex', gap: 6, flex: 1 }}>
+          <div className="item-number item-number--dot">
+            {index + 1}
+          </div>
+          <p className="question-text" style={{ flex: 1, marginBottom: 0 }}>{q.question}</p>
+        </div>
+        <div className="question-head-badges">
           {q.difficulty && <span className={`badge ${diffColor[q.difficulty] || 'badge-medium'}`}>{q.difficulty}</span>}
-          {q.frequency && <span className={`badge ${freqColor[q.frequency] || 'badge-medium'}`} style={{ fontSize: '0.67rem' }}>{q.frequency}</span>}
-          {q.topic && <span className="badge badge-accent" style={{ fontSize: '0.67rem' }}>{q.topic}</span>}
-          {q.trait && <span className="badge badge-teal" style={{ fontSize: '0.67rem' }}>{q.trait}</span>}
+          {q.frequency && <span className={`badge ${freqColor[q.frequency] || 'badge-medium'}`} style={{ fontSize: '0.8rem' }}>{q.frequency}</span>}
+          {q.topic && <span className="badge badge-accent" style={{ fontSize: '0.8rem' }}>{q.topic}</span>}
+          {q.trait && <span className="badge badge-teal" style={{ fontSize: '0.8rem' }}>{q.trait}</span>}
           <BookmarkButton section="interviewQs" sectionLabel="Interview Questions" question={q.question} answer={q.answer} />
         </div>
       </div>
@@ -43,13 +44,13 @@ function QCard({ q, index }) {
         </button>
         {q.leetcodeLink && (
           <a href={q.leetcodeLink} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-            <button style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', borderRadius: 8, border: '1px solid rgba(255,161,22,0.35)', background: 'rgba(255,161,22,0.08)', color: '#FFA116', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 600 }}>
+            <button className="btn btn-secondary" style={{ padding: '7px 12px', fontSize: '0.925rem' }}>
               <Code2 size={13} /> LeetCode
             </button>
           </a>
         )}
         {open && (
-          <button onClick={copyAnswer} style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '7px 12px', borderRadius: 8, border: '1px solid var(--border-card)', background: 'var(--bg-secondary)', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.75rem' }}>
+          <button onClick={copyAnswer} className="btn btn-ghost" style={{ padding: '6px 12px', fontSize: '0.9rem' }}>
             {copied ? <><CheckCheck size={12} color="var(--green)" /> Copied!</> : <><Copy size={12} /> Copy</>}
           </button>
         )}
@@ -59,13 +60,13 @@ function QCard({ q, index }) {
         <div className="answer-text" style={{ marginTop: 12 }}>
           <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.85 }}>{q.answer}</div>
           {q.tip && (
-            <div style={{ marginTop: 12, padding: '10px 14px', background: 'rgba(255,209,102,0.08)', borderRadius: 8, fontSize: '0.82rem', color: 'var(--yellow)', borderLeft: '3px solid var(--yellow)' }}>
-              💡 <strong>Tip:</strong> {q.tip}
+            <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border)', color: 'var(--text-secondary)' }}>
+              <strong>Tip:</strong> {q.tip}
             </div>
           )}
           {q.why && (
-            <div style={{ marginTop: 10, padding: '10px 14px', background: 'rgba(108,99,255,0.08)', borderRadius: 8, fontSize: '0.82rem', color: 'var(--accent)', borderLeft: '3px solid var(--accent)' }}>
-              🎯 <strong>Why they ask:</strong> {q.why}
+            <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border)', color: 'var(--text-secondary)' }}>
+              <strong>Why they ask:</strong> {q.why}
             </div>
           )}
         </div>
@@ -75,12 +76,12 @@ function QCard({ q, index }) {
 }
 
 const tabConfig = [
-  { id: 'technical',      label: 'Technical',      icon: Cpu,           color: 'var(--accent)',  desc: 'OOP · OS · DBMS · CN · Core CS Concepts',  keys: ['technical'] },
-  { id: 'dsa',            label: 'DSA / Coding',   icon: Code2,         color: '#FFA116',        desc: 'Actual coding problems asked at this company', keys: ['dsa'] },
-  { id: 'systemDesign',   label: 'System Design',  icon: Brain,         color: 'var(--teal)',    desc: 'High-level and low-level design questions',    keys: ['systemDesign', 'system_design'] },
-  { id: 'hr',             label: 'HR',             icon: Users,         color: 'var(--green)',   desc: 'Company-tailored HR and motivational questions', keys: ['hr'] },
-  { id: 'behavioral',     label: 'Behavioral',     icon: MessageSquare, color: 'var(--yellow)', desc: 'STAR format situational questions',             keys: ['behavioral', 'situational'] },
-  { id: 'advanced',       label: 'Advanced',       icon: Layers,        color: '#e879f9',        desc: 'Expert-level technical and role-specific',      keys: ['advanced_technical', 'role_specific'] },
+  { id: 'technical',      label: 'Technical',      icon: Cpu, desc: 'OOP · OS · DBMS · CN · Core CS Concepts',  keys: ['technical'] },
+  { id: 'dsa',            label: 'DSA / Coding',   icon: Code2, desc: 'Actual coding problems asked at this company', keys: ['dsa'] },
+  { id: 'systemDesign',   label: 'System Design',  icon: Brain, desc: 'High-level and low-level design questions',    keys: ['systemDesign', 'system_design'] },
+  { id: 'hr',             label: 'HR',             icon: Users, desc: 'Company-tailored HR and motivational questions', keys: ['hr'] },
+  { id: 'behavioral',     label: 'Behavioral',     icon: MessageSquare, desc: 'STAR format situational questions',             keys: ['behavioral', 'situational'] },
+  { id: 'advanced',       label: 'Advanced',       icon: Layers, desc: 'Expert-level technical and role-specific',      keys: ['advanced_technical', 'role_specific'] },
 ];
 
 // Merge questions from multiple keys
@@ -161,30 +162,30 @@ export default function InterviewQuestions() {
         <div>
           <h1 className="section-title">Interview Questions</h1>
           <p className="section-subtitle">
-            {state.company} — <strong style={{ color: 'var(--accent)' }}>{total} questions</strong> from placed candidates
+            {state.company} — <strong>{total} questions</strong> from placed candidates
           </p>
         </div>
       </div>
 
       {/* Source credibility banner */}
-      <div style={{ padding: '12px 16px', background: 'rgba(6,214,160,0.06)', border: '1px solid rgba(6,214,160,0.2)', borderRadius: 10, marginBottom: 20, fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.6, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-        <span>✅ Sourced from <strong style={{ color: 'var(--teal)' }}>Glassdoor, AmbitionBox, LeetCode Discuss, InterviewBit</strong> — real questions by placed candidates</span>
-        <button onClick={forceReload} style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 8, border: '1px solid var(--border-card)', background: 'var(--bg-card)', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
+      <div className="callout" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+        <span>Sourced from <strong>Glassdoor, AmbitionBox, LeetCode Discuss, InterviewBit</strong> — real questions by placed candidates</span>
+        <button onClick={forceReload} className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.9rem' }}>
           <RefreshCw size={12} /> Refresh
         </button>
       </div>
 
       {/* Tab bar */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
+      <div className="subtab-bar">
         {tabConfig.map(t => {
           const Icon = t.icon;
           const cnt  = getCount(t);
           return (
             <button key={t.id} onClick={() => { setTab(t.id); setSearch(''); }}
-              style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 14px', borderRadius: 10, cursor: 'pointer', border: tab === t.id ? `1px solid ${t.color}` : '1px solid var(--border-card)', background: tab === t.id ? `color-mix(in srgb, ${t.color} 12%, transparent)` : 'var(--bg-card)', color: tab === t.id ? t.color : 'var(--text-muted)', fontWeight: tab === t.id ? 700 : 400, fontSize: '0.83rem', transition: 'all 0.2s' }}>
-              <Icon size={13} />
+              className={`subtab ${tab === t.id ? 'active' : ''}`}>
+              <Icon size={15} />
               {t.label}
-              <span style={{ padding: '2px 7px', borderRadius: 20, background: tab === t.id ? t.color : 'var(--bg-secondary)', color: tab === t.id ? '#fff' : 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 700 }}>{cnt}</span>
+              <span className="count-badge">{cnt}</span>
             </button>
           );
         })}
@@ -192,8 +193,8 @@ export default function InterviewQuestions() {
 
       {/* Active tab description */}
       {activeTab && (
-        <div style={{ marginBottom: 16, fontSize: '0.8rem', color: 'var(--text-muted)', padding: '8px 14px', background: 'var(--bg-secondary)', borderRadius: 8, borderLeft: `3px solid ${activeTab.color}` }}>
-          <strong style={{ color: activeTab.color }}>{activeTab.label}</strong> · {activeTab.desc} · {questions.length} questions for {state.company}
+        <div style={{ marginBottom: 16, fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+          <strong style={{ color: 'var(--text-primary)' }}>{activeTab.label}</strong> · {activeTab.desc} · {questions.length} questions for {state.company}
         </div>
       )}
 
@@ -202,7 +203,7 @@ export default function InterviewQuestions() {
         <Search size={15} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
         <input type="text" value={search} onChange={e => setSearch(e.target.value)}
           placeholder={`Search ${tab} questions…`}
-          style={{ width: '100%', padding: '10px 14px 10px 38px', borderRadius: 10, border: '1px solid var(--border-card)', background: 'var(--bg-card)', color: 'var(--text-primary)', fontSize: '0.875rem', outline: 'none', boxSizing: 'border-box' }} />
+          className="form-input" style={{ paddingLeft: 38 }} />
       </div>
 
       {/* Questions */}
@@ -210,7 +211,7 @@ export default function InterviewQuestions() {
         ? filtered.map((q, i) => <QCard key={i} q={q} index={i} />)
         : (
           <div className="empty-state">
-            <div className="empty-state-icon">{search ? '🔍' : '📭'}</div>
+            <div className="empty-state-icon">{search ? <Search size={26} /> : <Inbox size={26} />}</div>
             <div className="empty-state-title">{search ? 'No matches' : 'No questions in this category yet'}</div>
             {!search && <div className="empty-state-desc">Try loading more questions below</div>}
           </div>
@@ -218,27 +219,27 @@ export default function InterviewQuestions() {
       }
 
       {/* ── Load More buttons ──────────────────────────────── */}
-      <div style={{ marginTop: 32, padding: '24px', background: 'var(--bg-card)', border: '1px solid var(--border-card)', borderRadius: 16, textAlign: 'center' }}>
-        <div style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: 6 }}>Want more questions?</div>
-        <div style={{ fontSize: '0.83rem', color: 'var(--text-muted)', marginBottom: 20 }}>
+      <div style={{ marginTop: 32, paddingTop: 28, borderTop: '1px solid var(--border)', textAlign: 'center' }}>
+        <div style={{ fontWeight: 600, fontSize: '1.05rem', marginBottom: 6 }}>Want more questions?</div>
+        <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: 20 }}>
           Load additional batches with advanced, situational and role-specific questions from {state.company} interviews
         </div>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
 
           <button onClick={() => !loaded2 && !loading2 && loadMore(2)} disabled={loaded2 || loading2}
-            style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 24px', borderRadius: 12, border: `1px solid ${loaded2 ? 'var(--green)' : 'var(--accent)'}`, background: loaded2 ? 'rgba(6,214,160,0.1)' : 'var(--accent-dim)', color: loaded2 ? 'var(--green)' : 'var(--accent)', cursor: loaded2 ? 'default' : 'pointer', fontWeight: 700, fontSize: '0.9rem', opacity: loading2 ? 0.7 : 1 }}>
-            {loading2 ? <><RefreshCw size={16} style={{ animation: 'spin 1s linear infinite' }} /> Loading…</> : loaded2 ? <>✅ Batch 2 Loaded (+30 questions)</> : <><Plus size={16} /> Load More Questions (Batch 2)</>}
+            className={`btn ${loaded2 ? 'btn-secondary' : 'btn-primary'}`} style={{ cursor: loaded2 ? 'default' : 'pointer', opacity: loading2 ? 0.7 : 1 }}>
+            {loading2 ? <><RefreshCw size={16} style={{ animation: 'spin 1s linear infinite' }} /> Loading…</> : loaded2 ? <><CheckCheck size={16} color="var(--success)" /> Batch 2 Loaded (+30 questions)</> : <><Plus size={16} /> Load More Questions (Batch 2)</>}
           </button>
 
           <button onClick={() => !loaded3 && !loading3 && loadMore(3)} disabled={loaded3 || loading3}
-            style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 24px', borderRadius: 12, border: `1px solid ${loaded3 ? 'var(--green)' : '#e879f9'}`, background: loaded3 ? 'rgba(6,214,160,0.1)' : 'rgba(232,121,249,0.08)', color: loaded3 ? 'var(--green)' : '#e879f9', cursor: loaded3 ? 'default' : 'pointer', fontWeight: 700, fontSize: '0.9rem', opacity: loading3 ? 0.7 : 1 }}>
-            {loading3 ? <><RefreshCw size={16} style={{ animation: 'spin 1s linear infinite' }} /> Loading…</> : loaded3 ? <>✅ Batch 3 Loaded (+26 questions)</> : <><Plus size={16} /> Load Advanced Questions (Batch 3)</>}
+            className="btn btn-secondary" style={{ cursor: loaded3 ? 'default' : 'pointer', opacity: loading3 ? 0.7 : 1 }}>
+            {loading3 ? <><RefreshCw size={16} style={{ animation: 'spin 1s linear infinite' }} /> Loading…</> : loaded3 ? <><CheckCheck size={16} color="var(--success)" /> Batch 3 Loaded (+26 questions)</> : <><Plus size={16} /> Load Advanced Questions (Batch 3)</>}
           </button>
         </div>
 
         {(loaded2 || loaded3) && (
-          <div style={{ marginTop: 16, fontSize: '0.82rem', color: 'var(--teal)', fontWeight: 700 }}>
-            ✅ Total: {total} questions loaded — Check the "Advanced" tab for new content!
+          <div style={{ marginTop: 16, fontSize: '0.9rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+            Total: {total} questions loaded — Check the "Advanced" tab for new content!
           </div>
         )}
       </div>

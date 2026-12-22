@@ -98,36 +98,17 @@ function SectionNavBar() {
   if (!state.company || state.activeSection === 'overview') return null;
 
   return (
-    <div style={{
-      display: 'flex', alignItems: 'center', gap: 6,
-      padding: '8px 28px',
-      borderBottom: '1px solid rgba(255,255,255,0.04)',
-      background: 'rgba(8,12,20,0.6)',
-      flexShrink: 0,
-    }}>
-      <button
-        onClick={goBack}
-        style={{
-          display: 'flex', alignItems: 'center', gap: 5,
-          padding: '4px 10px', borderRadius: 6,
-          border: '1px solid rgba(255,255,255,0.06)',
-          background: 'transparent',
-          color: 'var(--text-muted)', cursor: 'pointer',
-          fontSize: '0.75rem', fontWeight: 500,
-          transition: 'all 0.15s',
-        }}
-        onMouseEnter={e => { e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.background = 'rgba(255,255,255,0.04)'; }}
-        onMouseLeave={e => { e.currentTarget.style.color = 'var(--text-muted)'; e.currentTarget.style.background = 'transparent'; }}
-      >
+    <div className="section-nav-bar">
+      <button className="section-nav-back" onClick={goBack}>
         ← Back
       </button>
-      <span style={{ color: 'rgba(255,255,255,0.1)', fontSize: '0.75rem' }}>/</span>
-      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 5 }}>
-        <span style={{ color: 'var(--text-secondary)' }}>{state.company}</span>
+      <span className="section-nav-sep">/</span>
+      <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <span>{state.company}</span>
         {state.activeSection !== 'overview' && (
           <>
-            <span style={{ color: 'rgba(255,255,255,0.15)' }}>›</span>
-            <span style={{ color: 'var(--accent)', fontWeight: 500 }}>
+            <span className="section-nav-sep">›</span>
+            <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>
               {SECTION_HEADERS[state.activeSection]?.title}
             </span>
           </>
@@ -144,7 +125,7 @@ function MainContent() {
   // personal tools (resume builder, bookmarks, AI learning hub) work standalone.
   if (!state.company && !GLOBAL_SECTIONS.has(state.activeSection)) {
     return (
-      <main className="main-content" style={{ marginLeft: 0 }}>
+      <main className="main-content main-content-home">
         <HomePage />
       </main>
     );
@@ -157,7 +138,7 @@ function MainContent() {
       <Sidebar />
       <main className="main-content" style={{ display: 'flex', flexDirection: 'column', padding: 0 }}>
         <SectionNavBar />
-        <div style={{ flex: 1, padding: '28px 32px', overflowY: 'auto' }}>
+        <div className="section-content">
           {AI_GENERATED_SECTIONS.has(state.activeSection) && <AIDisclosure />}
           <Suspense fallback={<SectionFallback />}>
             {SectionComponent && <SectionComponent />}

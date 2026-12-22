@@ -6,7 +6,6 @@ const TRACKER_DATA = {
   dsa: {
     label: 'DSA Topics',
     icon: Code2,
-    color: 'var(--accent)',
     items: [
       'Arrays & Strings', 'Two Pointers', 'Sliding Window', 'Prefix Sum',
       'Linked Lists', 'Stacks & Queues', 'Binary Search', 'Recursion & Backtracking',
@@ -18,7 +17,6 @@ const TRACKER_DATA = {
   os: {
     label: 'Operating Systems',
     icon: Monitor,
-    color: 'var(--teal)',
     items: [
       'Process & Thread Basics', 'CPU Scheduling Algorithms', 'Process Synchronization',
       'Deadlocks', 'Memory Management', 'Virtual Memory & Paging',
@@ -28,7 +26,6 @@ const TRACKER_DATA = {
   dbms: {
     label: 'DBMS',
     icon: Database,
-    color: 'var(--orange)',
     items: [
       'ER Diagrams', 'Relational Model', 'SQL Basics', 'Advanced SQL & Joins',
       'Normalization (1NF-BCNF)', 'Transactions & ACID', 'Concurrency Control',
@@ -38,7 +35,6 @@ const TRACKER_DATA = {
   cn: {
     label: 'Computer Networks',
     icon: Network,
-    color: 'var(--pink)',
     items: [
       'OSI & TCP/IP Model', 'HTTP / HTTPS', 'TCP vs UDP',
       'DNS & DHCP', 'IP Addressing & Subnetting', 'Routing Algorithms',
@@ -48,7 +44,6 @@ const TRACKER_DATA = {
   resume: {
     label: 'Resume & Applications',
     icon: FileText,
-    color: 'var(--yellow)',
     items: [
       'Resume Draft (1 page)', 'Quantify all bullet points', 'ATS keyword optimization',
       'LinkedIn profile updated', 'GitHub projects polished', 'Portfolio website ready',
@@ -58,7 +53,6 @@ const TRACKER_DATA = {
   interviews: {
     label: 'Interview Practice',
     icon: Target,
-    color: 'var(--green)',
     items: [
       'Mock interview #1', 'Mock interview #2', 'Mock interview #3',
       '50 Easy LeetCode problems', '50 Medium LeetCode problems', '20 Hard LeetCode problems',
@@ -83,21 +77,19 @@ function TrackerSection({ id, section }) {
         onClick={() => setCollapsed(!collapsed)}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 'var(--radius-md)', background: `${section.color}20`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Icon size={18} style={{ color: section.color }} />
-          </div>
+          <Icon size={20} style={{ color: 'var(--primary)', flexShrink: 0 }} />
           <div>
-            <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{section.label}</div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{completed.length}/{section.items.length} completed</div>
+            <div style={{ fontWeight: 600, fontSize: '0.925rem' }}>{section.label}</div>
+            <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{completed.length}/{section.items.length} completed</div>
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontWeight: 800, fontSize: '1.1rem', color: section.color }}>{progress}%</div>
+            <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-secondary)' }}>{progress}%</div>
           </div>
           <div style={{ width: 60 }}>
             <div className="progress-bar">
-              <div className="progress-fill" style={{ width: `${progress}%`, background: section.color }} />
+              <div className="progress-fill" style={{ width: `${progress}%` }} />
             </div>
           </div>
         </div>
@@ -133,15 +125,13 @@ export default function PlacementTracker() {
 
   const sectionProgress = Object.entries(TRACKER_DATA).map(([id, s]) => {
     const done = s.items.filter((item) => state.tracker.completed.includes(`${id}_${item}`)).length;
-    return { label: s.label, done, total: s.items.length, color: s.color };
+    return { label: s.label, done, total: s.items.length };
   });
 
   return (
     <div>
       <div className="section-header">
-        <div className="section-icon" style={{ background: 'rgba(6,214,160,0.12)', color: 'var(--green)' }}>
-          <CheckSquare size={24} />
-        </div>
+        <div className="section-icon"><CheckSquare size={24} /></div>
         <div>
           <h1 className="section-title">Placement Tracker</h1>
           <p className="section-subtitle">Track your preparation progress</p>
@@ -154,34 +144,28 @@ export default function PlacementTracker() {
           {/* Overall ring */}
           <div style={{ position: 'relative', width: 100, height: 100, flexShrink: 0 }}>
             <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
-              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--bg-card-hover)" strokeWidth="8" />
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#E4E9E6" strokeWidth="8" />
               <circle cx="50" cy="50" r="42" fill="none"
-                stroke="url(#progressGrad)"
+                stroke="var(--primary)"
                 strokeWidth="8"
                 strokeLinecap="round"
                 strokeDasharray={`${(overallProgress / 100) * 2 * Math.PI * 42} ${2 * Math.PI * 42}`}
-                style={{ transition: 'stroke-dasharray 1s ease' }}
+                style={{ transition: 'stroke-dasharray 0.2s ease' }}
               />
-              <defs>
-                <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="var(--accent)" />
-                  <stop offset="100%" stopColor="var(--teal)" />
-                </linearGradient>
-              </defs>
             </svg>
             <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-              <div style={{ fontSize: '1.3rem', fontWeight: 800, background: 'var(--grad-accent)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              <div style={{ fontSize: '1.3rem', fontWeight: 600 }}>
                 {overallProgress}%
               </div>
             </div>
           </div>
 
-          <div style={{ flex: 1 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
-              <Flame size={20} color="var(--orange)" />
-              <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>Overall Progress</span>
+          <div style={{ flex: '1 1 220px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+              <Flame size={18} color="var(--text-muted)" />
+              <span style={{ fontWeight: 600, fontSize: '1.1rem' }}>Overall Progress</span>
             </div>
-            <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginBottom: 12 }}>
+            <div style={{ fontSize: '0.925rem', color: 'var(--text-secondary)', marginBottom: 12 }}>
               {totalDone} of {totalAll} tasks completed
             </div>
             <div className="progress-bar" style={{ height: 8 }}>
@@ -189,15 +173,14 @@ export default function PlacementTracker() {
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Trophy size={20} color="var(--yellow)" />
-              <span style={{ fontWeight: 700, fontSize: '1rem' }}>
+              <Trophy size={18} color="var(--text-muted)" />
+              <span style={{ fontWeight: 600, fontSize: '1rem' }}>
                 {overallProgress >= 80 ? 'Champion' : overallProgress >= 50 ? 'Intermediate' : overallProgress >= 25 ? 'Starter' : 'Beginner'}
               </span>
             </div>
             <div className="ai-badge">
-              <div className="pulse-dot" />
               {state.company ? `Preparing for ${state.company}` : 'No company selected'}
             </div>
           </div>
@@ -207,18 +190,18 @@ export default function PlacementTracker() {
       {/* Section mini bars */}
       <div className="card" style={{ marginBottom: 24 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-          <BarChart3 size={18} color="var(--accent)" />
+          <BarChart3 size={18} color="var(--text-muted)" />
           <h3 style={{ fontSize: '1rem' }}>Progress by Category</h3>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {sectionProgress.map((sp) => (
             <div key={sp.label}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>{sp.label}</span>
-                <span style={{ fontSize: '0.78rem', color: sp.color, fontWeight: 700 }}>{sp.done}/{sp.total}</span>
+                <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>{sp.label}</span>
+                <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{sp.done}/{sp.total}</span>
               </div>
               <div className="progress-bar">
-                <div className="progress-fill" style={{ width: `${(sp.done / sp.total) * 100}%`, background: sp.color }} />
+                <div className="progress-fill" style={{ width: `${(sp.done / sp.total) * 100}%` }} />
               </div>
             </div>
           ))}

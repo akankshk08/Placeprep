@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Map, Calendar, CheckCircle, ChevronDown, ChevronUp, Youtube, ExternalLink, Code2, MessagesSquare } from 'lucide-react';
+import { Map, Calendar, CheckCircle, ChevronDown, ChevronUp, Youtube, ExternalLink, Code2, MessagesSquare, AlertTriangle, Clock, Layers, Target } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import LoadingSection from '../ui/LoadingSection';
 import ErrorSection from '../ui/ErrorSection';
-
-const phaseColors = ['var(--accent)', 'var(--teal)', 'var(--orange)', 'var(--pink)', 'var(--yellow)', 'var(--green)'];
 
 // Real, verified resource links per phase — not AI-generated. An LLM cannot reliably
 // know real video/playlist IDs, so these were hand-verified on YouTube (same library
@@ -41,16 +39,16 @@ function ResourceLinks({ phaseNum }) {
   if (!links?.length) return null;
   return (
     <div style={{ marginBottom: 16 }}>
-      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-        📚 Recommended Resources
+      <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 8 }}>
+        Recommended Resources
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
         {links.map((r, i) => (
           <a key={i} href={r.url} target="_blank" rel="noopener noreferrer"
-            style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '8px 12px', borderRadius: 8,
-              background: 'var(--bg-secondary)', border: '1px solid var(--border-card)', textDecoration: 'none' }}>
-            <Youtube size={14} color="#FF0000" />
-            <span style={{ flex: 1, fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>{r.label}</span>
+            style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '9px 0',
+              borderBottom: '1px solid var(--border)', textDecoration: 'none' }}>
+            <Youtube size={16} color="var(--text-muted)" />
+            <span style={{ flex: 1, fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>{r.label}</span>
             <ExternalLink size={11} color="var(--text-muted)" />
           </a>
         ))}
@@ -59,15 +57,15 @@ function ResourceLinks({ phaseNum }) {
   );
 }
 
-function ChecklistItem({ id, label, color }) {
+function ChecklistItem({ id, label }) {
   const { state, toggleTracker } = useApp();
   const done = state.tracker.completed.includes(id);
   return (
     <div onClick={() => toggleTracker(id)}
-      style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.82rem', cursor: 'pointer',
+      style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.9rem', cursor: 'pointer',
         color: done ? 'var(--text-muted)' : 'var(--text-secondary)', textDecoration: done ? 'line-through' : 'none' }}>
       <div style={{ width: 16, height: 16, borderRadius: 4, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-        border: `2px solid ${done ? 'var(--teal)' : color + '50'}`, background: done ? 'var(--teal)' : 'transparent' }}>
+        border: `1.5px solid ${done ? 'var(--primary)' : '#87938D'}`, background: done ? 'var(--teal)' : 'transparent' }}>
         {done && <CheckCircle size={10} color="#fff" />}
       </div>
       {label}
@@ -75,50 +73,49 @@ function ChecklistItem({ id, label, color }) {
   );
 }
 
-function DailyPlanCard({ day, color, dayIndex, idPrefix }) {
+function DailyPlanCard({ day, dayIndex, idPrefix }) {
   const [open, setOpen] = useState(dayIndex === 0);
 
   return (
-    <div style={{ borderRadius: 12, border: `1px solid ${color}30`, background: 'var(--bg-card)', marginBottom: 8, overflow: 'hidden' }}>
+    <div style={{ borderBottom: '1px solid var(--border)' }}>
       <button onClick={() => setOpen(o => !o)}
-        style={{ width: '100%', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        style={{ width: '100%', padding: '12px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 10, background: `${color}18`, border: `1px solid ${color}40`,
-            display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.78rem', color, flexShrink: 0 }}>
+          <div style={{ minWidth: 28, fontWeight: 500, fontSize: '0.925rem', color: 'var(--primary)', flexShrink: 0 }}>
             {day.day?.replace('Day ', 'D')}
           </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>{day.topic}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2 }}>⏰ {day.deadline}</div>
+            <div style={{ fontWeight: 600, fontSize: '0.925rem', color: 'var(--text-primary)' }}>{day.topic}</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 2 }}>{day.deadline}</div>
           </div>
         </div>
         {open ? <ChevronUp size={15} color="var(--text-muted)" /> : <ChevronDown size={15} color="var(--text-muted)" />}
       </button>
 
       {open && (
-        <div style={{ padding: '0 16px 16px', borderTop: `1px solid ${color}20` }}>
-          <div style={{ display: 'grid', gap: 8, margin: '14px 0' }}>
+        <div style={{ padding: '0 0 16px 40px' }}>
+          <div style={{ display: 'grid', gap: 8, margin: '4px 0 14px' }}>
             {[
-              { label: '🌅 Morning', task: day.morningTask, bg: 'rgba(251,191,36,0.06)', border: 'rgba(251,191,36,0.2)' },
-              { label: '☀️ Afternoon', task: day.afternoonTask, bg: 'rgba(99,102,241,0.06)', border: 'rgba(99,102,241,0.2)' },
-              { label: '🌙 Evening', task: day.eveningTask, bg: 'rgba(6,182,212,0.06)', border: 'rgba(6,182,212,0.2)' },
-            ].map(({ label, task, bg, border }) => task && (
-              <div key={label} style={{ padding: '10px 14px', borderRadius: 10, background: bg, border: `1px solid ${border}` }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: 4 }}>{label}</div>
-                <div style={{ fontSize: '0.83rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{task}</div>
+              { label: 'Morning', task: day.morningTask },
+              { label: 'Afternoon', task: day.afternoonTask },
+              { label: 'Evening', task: day.eveningTask },
+            ].map(({ label, task }) => task && (
+              <div key={label} style={{ padding: '10px 14px', borderRadius: 6, background: 'var(--surface-secondary)' }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 4 }}>{label}</div>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{task}</div>
               </div>
             ))}
           </div>
 
           {day.checklist?.length > 0 && (
             <div>
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                ✅ Daily Checklist
+              <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 8 }}>
+                Daily Checklist
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {day.checklist.map((item, i) => (
-                  <ChecklistItem key={i} id={`${idPrefix}-d${dayIndex}-c${i}`} label={item} color={color} />
+                  <ChecklistItem key={i} id={`${idPrefix}-d${dayIndex}-c${i}`} label={item} />
                 ))}
               </div>
             </div>
@@ -133,16 +130,16 @@ function DailyPlanCard({ day, color, dayIndex, idPrefix }) {
 function ProjectsPhaseBody({ phase }) {
   const groups = [
     { label: 'Beginner', items: phase.beginnerProjects, color: 'var(--green)' },
-    { label: 'Intermediate', items: phase.intermediateProjects, color: 'var(--yellow)' },
+    { label: 'Intermediate', items: phase.intermediateProjects, color: 'var(--text-secondary)' },
     { label: 'Advanced', items: phase.advancedProjects, color: 'var(--red)' },
   ];
   return (
     <div className="grid-3">
       {groups.map(g => g.items?.length > 0 && (
         <div key={g.label} className="card">
-          <div style={{ fontWeight: 700, fontSize: '0.85rem', color: g.color, marginBottom: 10 }}>{g.label}</div>
+          <div style={{ fontWeight: 600, fontSize: '0.9rem', color: g.color, marginBottom: 10 }}>{g.label}</div>
           {g.items.map((p, i) => (
-            <div key={i} style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 8, lineHeight: 1.6 }}>→ {p}</div>
+            <div key={i} style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: 8, lineHeight: 1.6 }}>→ {p}</div>
           ))}
         </div>
       ))}
@@ -156,14 +153,14 @@ function ResumePhaseBody({ phase }) {
     <div className="grid-2">
       {phase.atsOptimizationTips?.length > 0 && (
         <div className="card">
-          <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--green)', marginBottom: 10 }}>✅ ATS Optimization</div>
-          {phase.atsOptimizationTips.map((t, i) => <div key={i} style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 8, lineHeight: 1.6 }}>→ {t}</div>)}
+          <div style={{ fontWeight: 600, fontSize: '0.95rem', marginBottom: 10 }}>ATS Optimization</div>
+          {phase.atsOptimizationTips.map((t, i) => <div key={i} style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: 8, lineHeight: 1.6 }}>→ {t}</div>)}
         </div>
       )}
       {phase.resumeMistakesToAvoid?.length > 0 && (
         <div className="card">
-          <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--red)', marginBottom: 10 }}>⚠️ Mistakes to Avoid</div>
-          {phase.resumeMistakesToAvoid.map((t, i) => <div key={i} style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 8, lineHeight: 1.6 }}>→ {t}</div>)}
+          <div style={{ fontWeight: 600, fontSize: '0.95rem', marginBottom: 10 }}>Mistakes to Avoid</div>
+          {phase.resumeMistakesToAvoid.map((t, i) => <div key={i} style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: 8, lineHeight: 1.6 }}>→ {t}</div>)}
         </div>
       )}
     </div>
@@ -173,19 +170,19 @@ function ResumePhaseBody({ phase }) {
 // Phase 6: Interview Prep — HR / behavioral / technical / mock plan
 function InterviewPhaseBody({ phase }) {
   const blocks = [
-    { label: 'HR Question Topics', items: phase.hrQuestionTopics, icon: MessagesSquare, color: 'var(--teal)' },
-    { label: 'Behavioral Question Topics', items: phase.behavioralQuestionTopics, icon: MessagesSquare, color: 'var(--accent)' },
-    { label: 'Technical Round Tips', items: phase.technicalRoundTips, icon: Code2, color: 'var(--orange)' },
-    { label: 'Mock Interview Plan', items: phase.mockInterviewPlan, icon: CheckCircle, color: 'var(--green)' },
+    { label: 'HR Question Topics', items: phase.hrQuestionTopics, icon: MessagesSquare },
+    { label: 'Behavioral Question Topics', items: phase.behavioralQuestionTopics, icon: MessagesSquare },
+    { label: 'Technical Round Tips', items: phase.technicalRoundTips, icon: Code2 },
+    { label: 'Mock Interview Plan', items: phase.mockInterviewPlan, icon: CheckCircle },
   ];
   return (
     <div className="grid-2">
       {blocks.map(b => b.items?.length > 0 && (
         <div key={b.label} className="card">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: '0.85rem', color: b.color, marginBottom: 10 }}>
-            <b.icon size={14} /> {b.label}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600, fontSize: '0.95rem', marginBottom: 10 }}>
+            <b.icon size={16} color="var(--text-muted)" /> {b.label}
           </div>
-          {b.items.map((t, i) => <div key={i} style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 8, lineHeight: 1.6 }}>→ {t}</div>)}
+          {b.items.map((t, i) => <div key={i} style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: 8, lineHeight: 1.6 }}>→ {t}</div>)}
         </div>
       ))}
     </div>
@@ -194,26 +191,25 @@ function InterviewPhaseBody({ phase }) {
 
 function PhaseCard({ phase, index, company }) {
   const [expanded, setExpanded] = useState(index === 0);
-  const color = phaseColors[index % phaseColors.length];
   const idPrefix = `roadmap-${company}-p${phase.phase}`;
 
   return (
-    <div style={{ marginBottom: 16, borderRadius: 16, border: `1px solid ${color}25`, overflow: 'hidden' }}>
+    <div style={{ marginBottom: 12, borderRadius: 10, background: 'var(--surface)', border: '1px solid var(--border)', overflow: 'hidden' }}>
       <button onClick={() => setExpanded(v => !v)}
         style={{ width: '100%', padding: '18px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          gap: 16, background: `${color}08`, border: 'none', cursor: 'pointer', textAlign: 'left' }}>
+          gap: 16, background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div style={{ width: 42, height: 42, borderRadius: 12, background: `${color}18`, border: `1px solid ${color}40`,
-            display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1rem', color, flexShrink: 0 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 8, background: 'var(--primary-light)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: '0.95rem', color: 'var(--primary)', flexShrink: 0 }}>
             {phase.phase}
           </div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)', marginBottom: 2 }}>
+            <div style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--text-primary)', marginBottom: 2 }}>
               Phase {phase.phase}: {phase.title}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>📅 {phase.weeks}</span>
-              {phase.hoursPerDay && <span style={{ fontSize: '0.75rem', color, fontWeight: 700 }}>⏱ {phase.hoursPerDay}h/day</span>}
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{phase.weeks}</span>
+              {phase.hoursPerDay && <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>· {phase.hoursPerDay}h/day</span>}
             </div>
           </div>
         </div>
@@ -222,19 +218,18 @@ function PhaseCard({ phase, index, company }) {
 
       {expanded && (
         <div style={{ padding: '0 20px 20px' }}>
-          <div style={{ padding: '12px 16px', borderRadius: 10, background: 'var(--bg-secondary)', border: '1px solid var(--border-card)',
-            margin: '16px 0', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-            🎯 <strong style={{ color: 'var(--text-primary)' }}>Goal:</strong> {phase.goal}
+          <div style={{ paddingTop: 16, margin: '0 0 20px', borderTop: '1px solid var(--border)', color: 'var(--text-secondary)' }}>
+            <strong style={{ color: 'var(--text-primary)' }}>Goal:</strong> {phase.goal}
           </div>
 
           {phase.topics?.length > 0 && (
             <div style={{ marginBottom: 16 }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 10 }}>
                 Key Topics
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {phase.topics.map((t, i) => (
-                  <span key={i} style={{ padding: '4px 12px', borderRadius: 99, fontSize: '0.78rem', background: `${color}10`, border: `1px solid ${color}25`, color }}>{t}</span>
+                  <span key={i} className="badge" style={{ whiteSpace: 'normal' }}>{t}</span>
                 ))}
               </div>
             </div>
@@ -244,8 +239,8 @@ function PhaseCard({ phase, index, company }) {
             <div className="grid-3" style={{ marginBottom: 16 }}>
               {phase.keyConceptsPerSubject.map((s, i) => (
                 <div key={i} className="card">
-                  <div style={{ fontWeight: 700, fontSize: '0.85rem', color, marginBottom: 8 }}>{s.subject}</div>
-                  {s.mustKnow?.map((m, mi) => <div key={mi} style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: 6 }}>→ {m}</div>)}
+                  <div style={{ fontWeight: 600, fontSize: '0.95rem', marginBottom: 8 }}>{s.subject}</div>
+                  {s.mustKnow?.map((m, mi) => <div key={mi} style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 6 }}>→ {m}</div>)}
                 </div>
               ))}
             </div>
@@ -259,18 +254,18 @@ function PhaseCard({ phase, index, company }) {
 
           {phase.dailyPlan?.length > 0 && (
             <div>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: 10, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                📋 Day-by-Day Breakdown
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 10 }}>
+                Day-by-Day Breakdown
               </div>
               {phase.dailyPlan.map((day, i) => (
-                <DailyPlanCard key={i} day={day} color={color} dayIndex={i} idPrefix={idPrefix} />
+                <DailyPlanCard key={i} day={day} dayIndex={i} idPrefix={idPrefix} />
               ))}
             </div>
           )}
 
           {phase.milestone && (
-            <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.83rem', color: 'var(--teal)',
-              padding: '10px 14px', background: 'var(--teal-dim)', borderRadius: 10 }}>
+            <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: '0.925rem', color: 'var(--primary)',
+              padding: '10px 14px', background: 'var(--primary-light)', borderRadius: 6 }}>
               <CheckCircle size={15} /> <strong>Milestone:</strong> {phase.milestone}
             </div>
           )}
@@ -417,36 +412,36 @@ export default function Roadmap() {
 
       {/* Status banner */}
       {isLoading && (
-        <div style={{ marginBottom: 20, padding: '11px 18px', background: 'rgba(79,142,247,0.06)', border: '1px solid rgba(79,142,247,0.15)', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-          <div style={{ width: 14, height: 14, border: '2px solid rgba(79,142,247,0.3)', borderTopColor: 'var(--accent)', borderRadius: '50%', animation: 'spin 0.7s linear infinite', flexShrink: 0 }} />
-          Personalising roadmap for <strong style={{ color: 'var(--accent)', marginLeft: 4 }}>{state.company}</strong>… Showing standard plan below.
+        <div style={{ marginBottom: 20, padding: '11px 16px', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+          <div className="sidebar-item-spinner" />
+          Personalising roadmap for <strong style={{ color: 'var(--text-primary)', marginLeft: -4, marginRight: -10 }}>{state.company}</strong>… Showing standard plan below.
         </div>
       )}
       {showingStatic && !isLoading && s?.error && (
-        <div style={{ marginBottom: 20, padding: '11px 18px', background: 'rgba(244,132,95,0.06)', border: '1px solid rgba(244,132,95,0.15)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>⚠️ AI personalisation unavailable — showing standard plan.</span>
-          <button onClick={() => forceReloadSection('roadmap')} style={{ padding: '5px 14px', borderRadius: 8, border: '1px solid rgba(244,132,95,0.3)', background: 'rgba(244,132,95,0.08)', color: 'var(--orange)', cursor: 'pointer', fontSize: '0.78rem', fontWeight: 600 }}>
+        <div style={{ marginBottom: 20, padding: '11px 16px', background: 'var(--warning-light)', border: '1px solid var(--warning-border)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+          <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}><AlertTriangle className="inline-icon" size={16} color="var(--warning)" />AI personalisation unavailable — showing standard plan.</span>
+          <button onClick={() => forceReloadSection('roadmap')} className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.9rem' }}>
             Retry AI Plan
           </button>
         </div>
       )}
       {hasAIData && (
-        <div style={{ marginBottom: 20, padding: '10px 18px', background: 'rgba(61,214,140,0.06)', border: '1px solid rgba(61,214,140,0.15)', borderRadius: 12, fontSize: '0.82rem', color: 'var(--teal)' }}>
+        <div style={{ marginBottom: 20, fontSize: '0.925rem', color: 'var(--success)' }}>
           ✓ AI-personalised roadmap loaded for <strong>{state.company}</strong>
         </div>
       )}
 
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 24 }}>
         {[
-          { icon: '📅', label: 'Total Duration', value: `${d.totalWeeks || 12} Weeks` },
-          { icon: '📋', label: 'Total Phases', value: `${d.phases?.length || 6} Phases` },
-          { icon: '✅', label: 'Progress', value: totalChecklist ? `${doneChecklist}/${totalChecklist} done` : '—' },
-          { icon: '🎯', label: 'Daily Sessions', value: '3–4 Hours' },
+          { icon: <Calendar size={20} />, label: 'Total Duration', value: `${d.totalWeeks || 12} Weeks` },
+          { icon: <Layers size={20} />, label: 'Total Phases', value: `${d.phases?.length || 6} Phases` },
+          { icon: <CheckCircle size={20} />, label: 'Progress', value: totalChecklist ? `${doneChecklist}/${totalChecklist} done` : '—' },
+          { icon: <Clock size={20} />, label: 'Daily Sessions', value: '3–4 Hours' },
         ].map((s2, i) => (
-          <div key={i} style={{ flex: '1 1 140px', padding: '14px 16px', background: 'var(--bg-card)', borderRadius: 12, border: '1px solid var(--border-card)', textAlign: 'center' }}>
-            <div style={{ fontSize: '1.4rem', marginBottom: 4 }}>{s2.icon}</div>
-            <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--accent)', marginBottom: 2 }}>{s2.value}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{s2.label}</div>
+          <div key={i} style={{ flex: '1 1 140px', padding: '14px 16px', background: 'var(--bg-card)', borderRadius: 10, border: '1px solid var(--border-card)' }}>
+            <div style={{ color: 'var(--text-muted)', marginBottom: 6 }}>{s2.icon}</div>
+            <div style={{ fontWeight: 600, fontSize: '1rem', marginBottom: 2 }}>{s2.value}</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{s2.label}</div>
           </div>
         ))}
       </div>
@@ -461,12 +456,12 @@ export default function Roadmap() {
         {d.weeklySchedule && (
           <div className="card">
             <h3 style={{ marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Calendar size={18} color="var(--accent)" /> Weekly Schedule
+              <Calendar size={18} color="var(--text-muted)" /> Weekly Schedule
             </h3>
             {Object.entries(d.weeklySchedule).map(([day, focus]) => (
               <div key={day} style={{ display: 'flex', gap: 14, padding: '10px 0', borderBottom: '1px solid var(--border-card)' }}>
-                <div style={{ width: 90, fontWeight: 700, fontSize: '0.82rem', color: 'var(--accent)', flexShrink: 0 }}>{day}</div>
-                <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>{focus}</div>
+                <div style={{ width: 90, fontWeight: 500, fontSize: '0.925rem', flexShrink: 0 }}>{day}</div>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>{focus}</div>
               </div>
             ))}
           </div>
@@ -474,11 +469,11 @@ export default function Roadmap() {
 
         {d.examDayTips?.length > 0 && (
           <div className="card">
-            <h3 style={{ marginBottom: 16 }}>🎯 Interview Day Tips</h3>
+            <h3 style={{ marginBottom: 16 }}><Target className="inline-icon" size={16} />Interview Day Tips</h3>
             {d.examDayTips.map((tip, i) => (
-              <div key={i} style={{ display: 'flex', gap: 10, marginBottom: 12, padding: '10px 14px', background: 'var(--bg-secondary)', borderRadius: 'var(--radius-md)' }}>
-                <span style={{ color: 'var(--accent)', fontWeight: 800 }}>{i + 1}.</span>
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{tip}</span>
+              <div key={i} style={{ display: 'flex', gap: 10, padding: '9px 0', borderBottom: i < d.examDayTips.length - 1 ? '1px solid var(--border)' : 'none' }}>
+                <span style={{ color: 'var(--text-muted)' }}>{i + 1}.</span>
+                <span style={{ fontSize: '0.925rem', color: 'var(--text-secondary)' }}>{tip}</span>
               </div>
             ))}
           </div>

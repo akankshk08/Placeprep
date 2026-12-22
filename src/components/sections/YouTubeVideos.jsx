@@ -7,30 +7,7 @@
 // below was opened and confirmed real before being added.
 // ============================================================
 import React, { useState } from 'react';
-import { Youtube, Search, ExternalLink, ListVideo } from 'lucide-react';
-
-const catColors = {
-  'DSA':             { text: 'var(--accent)',  bg: 'var(--accent-dim)', emoji: '🧩' },
-  'DBMS':            { text: 'var(--red)',     bg: 'var(--red-dim)',    emoji: '🗄️' },
-  'OS':              { text: 'var(--yellow)',  bg: 'var(--yellow-dim)', emoji: '⚙️' },
-  'CN':              { text: 'var(--orange)',  bg: 'var(--orange-dim)', emoji: '🌐' },
-  'OOPS':            { text: 'var(--pink)',    bg: 'var(--pink-dim)',   emoji: '🧱' },
-  'System Design':   { text: 'var(--teal)',    bg: 'var(--teal-dim)',   emoji: '🏗️' },
-  'Aptitude':        { text: 'var(--green)',   bg: 'var(--green-dim)',  emoji: '🔢' },
-  'Java':            { text: '#f89820',        bg: 'rgba(248,152,32,0.1)', emoji: '☕' },
-  'Python':          { text: '#3776ab',        bg: 'rgba(55,118,171,0.12)', emoji: '🐍' },
-  'C++':             { text: '#00599c',        bg: 'rgba(0,89,156,0.12)', emoji: '💻' },
-  'JavaScript':      { text: '#f7df1e',        bg: 'rgba(247,223,30,0.1)', emoji: '⚡' },
-  'React':           { text: '#61dafb',        bg: 'rgba(97,218,251,0.1)', emoji: '⚛️' },
-  'DevOps':          { text: '#8b5cf6',        bg: 'rgba(139,92,246,0.1)', emoji: '🔧' },
-  'AWS':             { text: '#ff9900',        bg: 'rgba(255,153,0,0.1)', emoji: '☁️' },
-  'Interview Prep':  { text: '#e879f9',        bg: 'rgba(232,121,249,0.1)', emoji: '🎯' },
-  'Resume':          { text: 'var(--text-accent)', bg: 'var(--accent-dim)', emoji: '📄' },
-  'HR':              { text: 'var(--green)',   bg: 'var(--green-dim)', emoji: '🤝' },
-  'Projects':        { text: 'var(--orange)',  bg: 'var(--orange-dim)', emoji: '🛠️' },
-};
-
-const getCat = (cat) => catColors[cat] || { text: 'var(--accent)', bg: 'var(--accent-dim)', emoji: '▶️' };
+import { Youtube, Search, ExternalLink, ListVideo, Video } from 'lucide-react';
 
 // Every entry below is a real, verified YouTube URL (playlist or video) —
 // confirmed to exist and match its description before being added here.
@@ -92,32 +69,27 @@ export const CURATED_RESOURCES = [
 ];
 
 function ResourceCard({ item }) {
-  const cat = getCat(item.category);
   return (
     <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
       <div className="video-card" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-        <div style={{ height: 110, background: `linear-gradient(135deg, ${cat.bg}, var(--bg-secondary))`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', borderBottom: '1px solid var(--border-card)' }}>
-          <div style={{ fontSize: '2.6rem' }}>{cat.emoji}</div>
-          <div style={{ position: 'absolute', bottom: 8, right: 8, background: 'rgba(0,0,0,0.6)', borderRadius: 6, padding: '3px 8px', fontSize: '0.68rem', color: '#fff', display: 'flex', alignItems: 'center', gap: 4 }}>
-            {item.type === 'playlist' ? <ListVideo size={11} /> : <Youtube size={11} color="#FF0000" />}
+        <div style={{ padding: '14px 16px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          <span className="badge">{item.category}</span>
+          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 5 }}>
+            {item.type === 'playlist' ? <ListVideo size={14} /> : <Youtube size={14} />}
             {item.type === 'playlist' ? 'Playlist' : 'Video'}
           </div>
         </div>
-        <div style={{ padding: '14px 16px', flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <div style={{ fontWeight: 700, fontSize: '0.87rem', lineHeight: 1.4, color: 'var(--text-primary)' }}>{item.title}</div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 5 }}>
-            <Youtube size={11} color="#FF0000" /> {item.channel}
+        <div style={{ padding: '10px 16px 14px', flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ fontWeight: 600, fontSize: '0.925rem', lineHeight: 1.4, color: 'var(--text-primary)' }}>{item.title}</div>
+          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 5 }}>
+            <Youtube size={14} /> {item.channel}
           </div>
-          <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.55, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.55, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
             {item.description}
           </div>
-          <div style={{ marginTop: 'auto', display: 'flex', gap: 6 }}>
-            <span style={{ padding: '3px 10px', borderRadius: 20, background: cat.bg, color: cat.text, fontSize: '0.68rem', fontWeight: 700 }}>{item.category}</span>
-          </div>
         </div>
-        <div style={{ padding: '10px 16px', background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-card)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Opens directly on YouTube</span>
+        <div style={{ padding: '10px 16px', borderTop: '1px solid var(--border-card)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Opens directly on YouTube</span>
           <ExternalLink size={13} color="var(--text-muted)" />
         </div>
       </div>
@@ -141,9 +113,7 @@ export default function YouTubeVideos() {
   return (
     <div>
       <div className="section-header">
-        <div className="section-icon" style={{ background: 'rgba(255,0,0,0.12)' }}>
-          <Youtube size={24} color="#FF0000" />
-        </div>
+        <div className="section-icon"><Youtube size={24} /></div>
         <div>
           <h1 className="section-title">Video Resources</h1>
           <p className="section-subtitle">
@@ -157,7 +127,7 @@ export default function YouTubeVideos() {
           <Search size={15} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
           <input type="text" value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Search by topic, title, or channel…"
-            style={{ width: '100%', padding: '10px 14px 10px 38px', borderRadius: 10, border: '1px solid var(--border-card)', background: 'var(--bg-card)', color: 'var(--text-primary)', fontSize: '0.875rem', outline: 'none', boxSizing: 'border-box' }} />
+            className="form-input" style={{ paddingLeft: 38 }} />
         </div>
       </div>
 
@@ -165,18 +135,18 @@ export default function YouTubeVideos() {
         {categories.map(c => (
           <span key={c} className={`chip ${catFilter === c ? 'active' : ''}`}
             onClick={() => setCat(c)} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-            {c !== 'All' && getCat(c).emoji} {c}
+            {c}
           </span>
         ))}
       </div>
 
       {filtered.length > 0 ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))', gap: 16 }}>
           {filtered.map((v, i) => <ResourceCard key={i} item={v} />)}
         </div>
       ) : (
         <div className="empty-state">
-          <div className="empty-state-icon">🎬</div>
+          <div className="empty-state-icon"><Video className="inline-icon" size={16} /></div>
           <div className="empty-state-title">No videos match your search</div>
         </div>
       )}

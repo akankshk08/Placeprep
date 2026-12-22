@@ -45,7 +45,6 @@ export default function Header() {
       <div className="header-actions">
         {state.company && (
           <div className="ai-badge header-ai-badge">
-            <div className="pulse-dot" />
             AI Powered
           </div>
         )}
@@ -54,20 +53,19 @@ export default function Header() {
           <button
             className="btn btn-ghost header-home-btn"
             onClick={goHome}
-            style={{ padding: '6px 12px', fontSize: '0.78rem', gap: 5 }}
             title="Back to Home"
           >
-            <Home size={14} /> <span className="header-home-btn-label">Home</span>
+            <Home size={16} strokeWidth={1.8} /> <span className="header-home-btn-label">Home</span>
           </button>
         )}
 
         <button
           className="btn btn-ghost"
           onClick={toggleSettings}
-          style={{ padding: '7px' }}
+          style={{ padding: '9px' }}
           title="Settings / API Key"
         >
-          <Settings size={16} />
+          <Settings size={18} strokeWidth={1.8} />
         </button>
       </div>
     </header>
