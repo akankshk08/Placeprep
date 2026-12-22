@@ -2,6 +2,7 @@ import React from 'react';
 import { Settings, Menu, X, GraduationCap, Home } from 'lucide-react';
 import { useApp, GLOBAL_SECTIONS } from '../../context/AppContext';
 import CompanySearch from '../search/CompanySearch';
+import ThemeToggle from '../ui/ThemeToggle';
 
 export default function Header() {
   const { state, toggleSettings, toggleSidebar, goHome } = useApp();
@@ -32,7 +33,7 @@ export default function Header() {
           title="Go to Home"
         >
           <div className="header-logo-icon">
-            <GraduationCap size={18} color="#fff" />
+            <GraduationCap size={18} color="var(--on-primary)" />
           </div>
           <span className="header-logo-text">PlacePrep</span>
         </a>
@@ -59,10 +60,11 @@ export default function Header() {
           </button>
         )}
 
+        <ThemeToggle />
+
         <button
-          className="btn btn-ghost"
+          className="btn btn-ghost header-icon-btn"
           onClick={toggleSettings}
-          style={{ padding: '9px' }}
           title="Settings / API Key"
         >
           <Settings size={18} strokeWidth={1.8} />

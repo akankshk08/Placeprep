@@ -2,6 +2,7 @@ import React from 'react';
 import { Zap, Code2, Building2, FileText, Target, Youtube, CheckSquare, Key, Lock, FilePlus2, Bookmark, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import CompanySearch from './search/CompanySearch';
+import CompanyLogo from './ui/CompanyLogo';
 
 const POPULAR = [
   { name: 'Amazon' }, { name: 'Microsoft' },
@@ -105,9 +106,10 @@ export default function HomePage() {
         </div>
         <div className="home-popular">
           {POPULAR.map((c) => (
-            <div key={c.name} className="home-popular-tag" onClick={() => setCompany(c.name)}>
+            <button type="button" key={c.name} className="home-popular-tag" onClick={() => setCompany(c.name)}>
+              <CompanyLogo name={c.name} />
               <span>{c.name}</span>
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -115,7 +117,7 @@ export default function HomePage() {
       {/* Standalone tools — no company needed */}
       <div className="home-section">
         <div className="grid-2">
-          <button className="feature-tile" onClick={() => setSection('resumeBuilder')}>
+          <button className="feature-tile feature-tile-primary" onClick={() => setSection('resumeBuilder')}>
             <div className="feature-tile-icon">
               <FilePlus2 size={19} strokeWidth={1.8} />
             </div>
@@ -127,7 +129,7 @@ export default function HomePage() {
               <div className="feature-tile-desc">Build &amp; download as PDF</div>
             </div>
           </button>
-          <button className="feature-tile" onClick={() => setSection('bookmarks')}>
+          <button className="feature-tile feature-tile-primary" onClick={() => setSection('bookmarks')}>
             <div className="feature-tile-icon">
               <Bookmark size={19} strokeWidth={1.8} />
             </div>

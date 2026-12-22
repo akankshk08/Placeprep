@@ -144,7 +144,7 @@ export default function PlacementTracker() {
           {/* Overall ring */}
           <div style={{ position: 'relative', width: 100, height: 100, flexShrink: 0 }}>
             <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
-              <circle cx="50" cy="50" r="42" fill="none" stroke="#E4E9E6" strokeWidth="8" />
+              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--track)" strokeWidth="8" />
               <circle cx="50" cy="50" r="42" fill="none"
                 stroke="var(--primary)"
                 strokeWidth="8"

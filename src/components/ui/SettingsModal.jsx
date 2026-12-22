@@ -192,7 +192,7 @@ export default function SettingsModal() {
           </div>
 
           {/* ── Buttons row ── */}
-          <div style={{ display: 'flex', gap: 10, marginBottom: 14 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
             {/* Test Key */}
             <button
               className="btn btn-secondary"

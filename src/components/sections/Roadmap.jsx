@@ -65,8 +65,8 @@ function ChecklistItem({ id, label }) {
       style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.9rem', cursor: 'pointer',
         color: done ? 'var(--text-muted)' : 'var(--text-secondary)', textDecoration: done ? 'line-through' : 'none' }}>
       <div style={{ width: 16, height: 16, borderRadius: 4, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-        border: `1.5px solid ${done ? 'var(--primary)' : '#87938D'}`, background: done ? 'var(--teal)' : 'transparent' }}>
-        {done && <CheckCircle size={10} color="#fff" />}
+        border: `1.5px solid ${done ? 'var(--primary)' : 'var(--control-border)'}`, background: done ? 'var(--teal)' : 'transparent' }}>
+        {done && <CheckCircle size={10} color="var(--on-primary)" />}
       </div>
       {label}
     </div>
