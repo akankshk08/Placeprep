@@ -524,7 +524,7 @@ export default function AILearningHub() {
   const [result, setResult]       = useState(null);
   const [error, setError]         = useState(null);
   const [currentTopic, setTopic]  = useState('');
-  const [activeColor, setColor]   = useState('#176B50');
+  const [activeColor, setColor]   = useState('var(--primary)');
   const [mode, setMode]           = useState('learn');
   const [history, setHistory]     = useState(() => {
     try { return JSON.parse(localStorage.getItem('ai_learn_history') || '[]'); } catch { return []; }
@@ -549,7 +549,7 @@ export default function AILearningHub() {
     const activeMode = modeOverride || mode;
 
     const seed = TOPIC_SEEDS.find(s => s.label === topic);
-    const col = seed?.color || '#176B50';
+    const col = seed?.color || 'var(--primary)';
 
     setLoading(true);
     setError(null);
@@ -648,7 +648,7 @@ export default function AILearningHub() {
             onClick={() => handleSearch()}
             disabled={loading || !query.trim()}
             className="btn btn-primary" style={{ margin: 6, padding: '9px 18px', flexShrink: 0 }}>
-            {loading ? <TypingDots color="#65716B" /> : <><Send size={15} /> Learn</>}
+            {loading ? <TypingDots color="var(--text-muted)" /> : <><Send size={15} /> Learn</>}
           </button>
         </div>
       </div>

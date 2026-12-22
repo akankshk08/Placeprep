@@ -396,7 +396,7 @@ function SubtopicCard({ company, topic, subtopic, isCompleted, onComplete }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: '1 1 220px', minWidth: 0 }}>
           {isCompleted
             ? <CheckCircle size={18} color="var(--green)" style={{ flexShrink: 0 }} />
-            : <div style={{ width: 18, height: 18, borderRadius: '50%', border: '1.5px solid #87938D', flexShrink: 0 }} />
+            : <div style={{ width: 18, height: 18, borderRadius: '50%', border: '1.5px solid var(--control-border)', flexShrink: 0 }} />
           }
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 600, fontSize: '0.925rem', color: 'var(--text-primary)' }}>

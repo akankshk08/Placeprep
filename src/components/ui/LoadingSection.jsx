@@ -17,7 +17,7 @@ export default function LoadingSection({ title, subtitle }) {
       <div className="spinner-wrap" style={{ marginTop: 24 }}>
         <div className="spinner" />
         <div style={{ fontSize: '0.875rem' }}>Generating {title} content with AI…</div>
-        {subtitle && <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 6 }}>{subtitle}</div>}
+        {subtitle && <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 6 }}>{subtitle}</div>}
       </div>
     </div>
   );
