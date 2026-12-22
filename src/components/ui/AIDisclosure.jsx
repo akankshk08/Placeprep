@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Info } from 'lucide-react';
 
 // Shown on every AI-generated content section. Content here (company facts, interview
 // questions, salary figures, etc.) is a language-model completion with no retrieval or
@@ -8,16 +8,16 @@ import { Sparkles } from 'lucide-react';
 export default function AIDisclosure() {
   return (
     <div style={{
-      display: 'flex', alignItems: 'center', gap: 8,
-      padding: '8px 14px', marginBottom: 20,
+      display: 'flex', alignItems: 'flex-start', gap: 10,
+      padding: '10px 14px', marginBottom: 20,
       borderRadius: 'var(--radius-md)',
-      background: 'var(--yellow-dim)',
-      border: '1px solid rgba(245,200,66,0.25)',
-      fontSize: '0.78rem', color: 'var(--yellow)',
+      background: 'var(--surface)',
+      border: '1px solid var(--border)',
+      fontSize: '0.85rem', lineHeight: 1.55, color: 'var(--text-secondary)',
     }}>
-      <Sparkles size={13} style={{ flexShrink: 0 }} />
+      <Info size={16} strokeWidth={1.8} style={{ flexShrink: 0, marginTop: 2, color: 'var(--warning)' }} />
       <span>
-        <strong>AI-generated content.</strong> This is produced by a language model with no live data access —
+        <strong style={{ color: 'var(--text-primary)' }}>AI-generated content.</strong> This is produced by a language model with no live data access —
         treat facts, figures, and questions here as a study starting point, not verified truth. Cross-check anything important.
       </span>
     </div>

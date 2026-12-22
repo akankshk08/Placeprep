@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Network, ChevronDown, ChevronUp } from 'lucide-react';
+import { Network, ChevronDown, ChevronUp, Lightbulb } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import LoadingSection from '../ui/LoadingSection';
 import ErrorSection from '../ui/ErrorSection';
 
-const impColor = { High: 'badge-high', Medium: 'badge-medium', Low: 'badge-low' };
+const impColor = { High: 'badge-accent', Medium: 'badge-neutral', Low: 'badge-neutral' };
 
 function TopicCard({ topic }) {
   const [open, setOpen] = useState(false);
@@ -20,16 +20,16 @@ function TopicCard({ topic }) {
       {open && (
         <div className="accordion-content">
           <div style={{ marginBottom: 14 }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Subtopics</div>
+            <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 8 }}>Subtopics</div>
             <div className="chip-grid">
-              {topic.subtopics?.map((st) => <span key={st} className="chip" style={{ fontSize: '0.75rem' }}>{st}</span>)}
+              {topic.subtopics?.map((st) => <span key={st} className="chip" style={{ fontSize: '0.85rem' }}>{st}</span>)}
             </div>
           </div>
           {topic.keyQuestions?.length > 0 && (
             <div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 8, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Interview Questions</div>
+              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 8 }}>Interview Questions</div>
               {topic.keyQuestions.map((q, i) => (
-                <div key={i} style={{ padding: '8px 12px', background: 'var(--bg-card)', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: 5, borderLeft: '2px solid var(--pink)' }}>
+                <div key={i} style={{ padding: '8px 0', borderBottom: i < topic.keyQuestions.length - 1 ? '1px solid var(--border)' : 'none', fontSize: '0.925rem', color: 'var(--text-secondary)' }}>
                   Q: {q}
                 </div>
               ))}
@@ -62,17 +62,17 @@ export default function CNTopics() {
       </div>
 
       {d.companyFocus && (
-        <div style={{ padding: '14px 18px', background: 'var(--pink-dim)', border: '1px solid rgba(255,107,157,0.2)', borderRadius: 'var(--radius-md)', marginBottom: 24, fontSize: '0.875rem', color: 'var(--pink)' }}>
-          🌐 <strong>Company Focus: </strong><span style={{ color: 'var(--text-secondary)' }}>{d.companyFocus}</span>
+        <div className="callout">
+          <strong>Company Focus: </strong><span>{d.companyFocus}</span>
         </div>
       )}
 
       {d.prepTips?.length > 0 && (
         <div className="card" style={{ marginBottom: 20 }}>
-          <h3 style={{ marginBottom: 12, fontSize: '0.95rem' }}>💡 Prep Tips</h3>
+          <h3 style={{ marginBottom: 12, fontSize: '0.95rem' }}><Lightbulb className="inline-icon" size={16} />Prep Tips</h3>
           {d.prepTips.map((tip, i) => (
-            <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 6, fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-              <span style={{ color: 'var(--pink)' }}>→</span> {tip}
+            <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 6, fontSize: '0.925rem', color: 'var(--text-secondary)' }}>
+              <span style={{ color: 'var(--text-muted)' }}>→</span> {tip}
             </div>
           ))}
         </div>

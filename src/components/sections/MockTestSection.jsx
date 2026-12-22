@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ClipboardCheck, Clock, Play, RefreshCw, CheckCircle, XCircle, AlertCircle, ChevronRight, RotateCcw } from 'lucide-react';
+import { ClipboardCheck, Clock, Play, RefreshCw, CheckCircle, XCircle, AlertCircle, ChevronRight, RotateCcw, BookOpen, HelpCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import LoadingSection from '../ui/LoadingSection';
 import ErrorSection from '../ui/ErrorSection';
@@ -34,15 +34,15 @@ function TestQuestion({ q, index, answered, onAnswer, showResult }) {
   const isAnsweredCorrect = Boolean(answeredLetter) && answeredLetter === correctLetter;
 
   return (
-    <div style={{ marginBottom: 20, padding: '16px', background: 'var(--bg-secondary)', borderRadius: 12, border: `1px solid ${answered !== undefined && showResult ? (isAnsweredCorrect ? 'rgba(6,214,160,0.4)' : 'rgba(255,107,107,0.4)') : 'var(--border-card)'}` }}>
-      <div style={{ display: 'flex', gap: 10, marginBottom: 12 }}>
-        <div style={{ width: 28, height: 28, borderRadius: '50%', background: answered !== undefined && showResult ? (isAnsweredCorrect ? 'var(--green)' : 'var(--red)') : 'var(--accent)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 800, flexShrink: 0 }}>
+    <div style={{ marginBottom: 20, padding: '18px 20px', background: 'var(--surface)', borderRadius: 10, border: `1px solid ${answered !== undefined && showResult ? (isAnsweredCorrect ? 'var(--primary-border)' : 'var(--error-border)') : 'var(--border-card)'}` }}>
+      <div style={{ display: 'flex', gap: 6, marginBottom: 14 }}>
+        <div style={{ minWidth: 22, color: answered !== undefined && showResult ? (isAnsweredCorrect ? 'var(--success)' : 'var(--error)') : 'var(--text-muted)', fontWeight: 500, lineHeight: 1.6, flexShrink: 0 }}>
           {answered !== undefined && showResult ? (isAnsweredCorrect ? '✓' : '✗') : index + 1}
         </div>
-        <p style={{ fontWeight: 600, fontSize: '0.9rem', lineHeight: 1.6 }}>{q.question}</p>
+        <p style={{ fontWeight: 600, fontSize: '0.925rem', lineHeight: 1.6 }}>{q.question}</p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+      <div className="split-2" style={{ gap: 8 }}>
         {opts.map((opt, i) => {
           const letter = letters[i] || String.fromCharCode(65 + i);
           const isSelected = answered === opt;
@@ -50,13 +50,8 @@ function TestQuestion({ q, index, answered, onAnswer, showResult }) {
           const isWrong    = showResult && isSelected && !isCorrect;
           return (
             <button key={i} onClick={() => !showResult && onAnswer(opt)}
-              style={{ padding: '9px 14px', borderRadius: 8, textAlign: 'left', cursor: showResult ? 'default' : 'pointer', display: 'flex', alignItems: 'center', gap: 8, transition: 'all 0.2s',
-                border: `1px solid ${isCorrect ? 'var(--green)' : isWrong ? 'var(--red)' : isSelected ? 'var(--accent)' : 'var(--border-card)'}`,
-                background: isCorrect ? 'rgba(6,214,160,0.1)' : isWrong ? 'rgba(255,107,107,0.1)' : isSelected ? 'var(--accent-dim)' : 'var(--bg-card)',
-                color: isCorrect ? 'var(--green)' : isWrong ? 'var(--red)' : isSelected ? 'var(--accent)' : 'var(--text-secondary)',
-                fontWeight: isCorrect || isSelected ? 700 : 400, fontSize: '0.83rem',
-              }}>
-              <span style={{ width: 20, height: 20, borderRadius: '50%', background: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.68rem', fontWeight: 800, flexShrink: 0 }}>{letter}</span>
+              className={`option-btn ${isCorrect ? 'correct' : isWrong ? 'wrong' : isSelected ? 'selected' : ''} ${showResult ? 'locked' : ''}`}>
+              <span style={{ color: 'inherit', fontWeight: 600, flexShrink: 0 }}>{letter}</span>
               {opt}
             </button>
           );
@@ -64,8 +59,8 @@ function TestQuestion({ q, index, answered, onAnswer, showResult }) {
       </div>
 
       {showResult && q.solution && (
-        <div style={{ marginTop: 10, padding: '10px 14px', background: 'rgba(108,99,255,0.07)', borderRadius: 8, borderLeft: '3px solid var(--accent)', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-          📐 <strong>Solution:</strong> {q.solution}
+        <div className="answer-text">
+          <strong>Solution:</strong> {q.solution}
         </div>
       )}
     </div>
@@ -90,9 +85,9 @@ function TestResult({ sections, answers, total, onRetry, onReview, setReview }) 
 
   return (
     <div style={{ textAlign: 'center', padding: '40px 20px' }}>
-      <div style={{ fontSize: '4rem', marginBottom: 16 }}>{passed ? '🎉' : '📚'}</div>
+      <div style={{ color: 'var(--text-muted)', marginBottom: 12 }}>{passed ? <CheckCircle size={32} color="var(--success)" /> : <BookOpen size={32} />}</div>
       <h2 style={{ marginBottom: 8 }}>{passed ? 'Great job!' : 'Keep practicing!'}</h2>
-      <div style={{ fontSize: '3rem', fontWeight: 900, color: passed ? 'var(--green)' : 'var(--red)', marginBottom: 20 }}>{score}%</div>
+      <div style={{ fontSize: '2.5rem', fontWeight: 600, color: passed ? 'var(--green)' : 'var(--red)', marginBottom: 20 }}>{score}%</div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, maxWidth: 400, margin: '0 auto 30px' }}>
         {[
@@ -100,18 +95,18 @@ function TestResult({ sections, answers, total, onRetry, onReview, setReview }) 
           { label: 'Wrong',      value: attempted - correct, color: 'var(--red)' },
           { label: 'Skipped',    value: total - attempted,  color: 'var(--text-muted)' },
         ].map((s, i) => (
-          <div key={i} style={{ padding: '14px', background: 'var(--bg-card)', borderRadius: 12, border: '1px solid var(--border-card)' }}>
-            <div style={{ fontSize: '1.6rem', fontWeight: 900, color: s.color }}>{s.value}</div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{s.label}</div>
+          <div key={i} style={{ padding: '14px', background: 'var(--bg-card)', borderRadius: 10, border: '1px solid var(--border-card)' }}>
+            <div style={{ fontSize: '1.4rem', fontWeight: 600, color: s.color }}>{s.value}</div>
+            <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{s.label}</div>
           </div>
         ))}
       </div>
 
       <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <button onClick={onRetry} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 24px', borderRadius: 10, border: '1px solid var(--border-card)', background: 'var(--bg-card)', color: 'var(--text-primary)', cursor: 'pointer', fontWeight: 600 }}>
+        <button onClick={onRetry} className="btn btn-secondary">
           <RotateCcw size={16} /> Retake Test
         </button>
-        <button onClick={() => setReview(true)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 24px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: '#fff', cursor: 'pointer', fontWeight: 700 }}>
+        <button onClick={() => setReview(true)} className="btn btn-primary">
           <CheckCircle size={16} /> Review Answers
         </button>
       </div>
@@ -208,12 +203,12 @@ export default function MockTestSection() {
           <div className="section-icon section-icon-orange"><ClipboardCheck size={24} /></div>
           <div><h1 className="section-title">Answer Review</h1></div>
         </div>
-        <button onClick={reset} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 10, border: '1px solid var(--border-card)', background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer', marginBottom: 20, fontSize: '0.85rem' }}>
+        <button onClick={reset} className="btn btn-secondary" style={{ marginBottom: 20 }}>
           <RotateCcw size={14} /> Take New Test
         </button>
         {sections.map((sec, si) => (
           <div key={si} style={{ marginBottom: 24 }}>
-            <h3 style={{ marginBottom: 12, fontSize: '1rem', color: 'var(--accent)' }}>{sec.name}</h3>
+            <h3 style={{ marginBottom: 12, fontSize: '1.125rem' }}>{sec.name}</h3>
             {sec.questions?.map((q, qi) => (
               <TestQuestion key={qi} q={q} index={qi} answered={answers[`${si}-${q.id}`]} onAnswer={() => {}} showResult={true} />
             ))}
@@ -238,15 +233,15 @@ export default function MockTestSection() {
         {/* Test info */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 14, marginBottom: 24 }}>
           {[
-            { icon: '⏱', label: 'Duration', value: data.duration },
-            { icon: '❓', label: 'Questions', value: `${total} total` },
-            { icon: '📋', label: 'Sections', value: `${sections.length} sections` },
-            { icon: '✅', label: 'Passing', value: '60%+' },
+            { icon: <Clock size={20} />, label: 'Duration', value: data.duration },
+            { icon: <HelpCircle size={20} />, label: 'Questions', value: `${total} total` },
+            { icon: <ClipboardCheck size={20} />, label: 'Sections', value: `${sections.length} sections` },
+            { icon: <CheckCircle size={20} />, label: 'Passing', value: '60%+' },
           ].map((s, i) => (
-            <div key={i} style={{ padding: '16px', background: 'var(--bg-card)', border: '1px solid var(--border-card)', borderRadius: 12, textAlign: 'center' }}>
-              <div style={{ fontSize: '1.6rem', marginBottom: 6 }}>{s.icon}</div>
-              <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)', marginBottom: 2 }}>{s.value}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{s.label}</div>
+            <div key={i} style={{ padding: '16px', background: 'var(--bg-card)', border: '1px solid var(--border-card)', borderRadius: 10 }}>
+              <div style={{ color: 'var(--text-muted)', marginBottom: 6 }}>{s.icon}</div>
+              <div style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--text-primary)', marginBottom: 2 }}>{s.value}</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{s.label}</div>
             </div>
           ))}
         </div>
@@ -254,31 +249,28 @@ export default function MockTestSection() {
         {/* Sections breakdown */}
         <div style={{ marginBottom: 24 }}>
           {sections.map((sec, i) => (
-            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 16px', borderRadius: 8, border: '1px solid var(--border-card)', marginBottom: 8, background: 'var(--bg-card)' }}>
-              <span style={{ fontWeight: 600, fontSize: '0.88rem' }}>{sec.name}</span>
-              <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>⏱ {sec.duration} · {sec.questions?.length || 0} questions</span>
+            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', padding: '12px 0', borderBottom: '1px solid var(--border)' }}>
+              <span style={{ fontWeight: 600, fontSize: '0.925rem' }}>{sec.name}</span>
+              <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>{sec.duration} · {sec.questions?.length || 0} questions</span>
             </div>
           ))}
         </div>
 
         {/* Instructions */}
         {data.instructions?.length > 0 && (
-          <div style={{ padding: '14px 18px', background: 'rgba(255,209,102,0.06)', border: '1px solid rgba(255,209,102,0.2)', borderRadius: 10, marginBottom: 24 }}>
-            <div style={{ fontWeight: 700, color: 'var(--yellow)', marginBottom: 8 }}>📋 Instructions</div>
+          <div className="callout">
+            <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>Instructions</div>
             <ul style={{ margin: 0, padding: '0 0 0 16px' }}>
-              {data.instructions.map((ins, i) => <li key={i} style={{ fontSize: '0.83rem', color: 'var(--text-muted)', marginBottom: 4 }}>{ins}</li>)}
+              {data.instructions.map((ins, i) => <li key={i} style={{ marginBottom: 4 }}>{ins}</li>)}
             </ul>
           </div>
         )}
 
-        <button onClick={() => setStarted(true)}
-          style={{ width: '100%', padding: '16px', borderRadius: 12, border: 'none', background: 'var(--accent)', color: '#fff', fontWeight: 800, fontSize: '1.05rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, boxShadow: '0 6px 24px rgba(108,99,255,0.4)', transition: 'transform 0.15s' }}
-          onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-2px)'}
-          onMouseLeave={e => e.currentTarget.style.transform = ''}>
-          <Play size={20} fill="#fff" /> Start Test
+        <button onClick={() => setStarted(true)} className="btn btn-primary" style={{ width: '100%', padding: '13px 16px', fontSize: '1rem', justifyContent: 'center' }}>
+          <Play size={17} /> Start Test
         </button>
 
-        <div style={{ textAlign: 'center', marginTop: 10, fontSize: '0.78rem', color: 'var(--text-muted)' }}>Timer starts when you click Start Test</div>
+        <div style={{ textAlign: 'center', marginTop: 10, fontSize: '0.85rem', color: 'var(--text-muted)' }}>Timer starts when you click Start Test</div>
       </div>
     );
   }
@@ -291,28 +283,28 @@ export default function MockTestSection() {
   return (
     <div>
       {/* Sticky test header */}
-      <div style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-base)', borderBottom: '1px solid var(--border-card)', padding: '12px 0', marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ position: 'sticky', top: 'var(--header-h)', zIndex: 10, background: 'var(--background)', borderBottom: '1px solid var(--border)', padding: '12px 0', marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px 16px', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {sections.map((s, i) => (
             <button key={i} onClick={() => setActiveSection(i)}
-              style={{ padding: '6px 14px', borderRadius: 8, cursor: 'pointer', border: `1px solid ${activeSection === i ? 'var(--accent)' : 'var(--border-card)'}`, background: activeSection === i ? 'var(--accent-dim)' : 'transparent', color: activeSection === i ? 'var(--accent)' : 'var(--text-muted)', fontSize: '0.82rem', fontWeight: activeSection === i ? 700 : 400 }}>
+              className={`subtab ${activeSection === i ? 'active' : ''}`}>
               {s.name} ({s.questions?.length || 0})
             </button>
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>{answeredCount}/{total}</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 14px', borderRadius: 8, background: seconds < 300 ? 'rgba(255,107,107,0.1)' : 'var(--bg-card)', border: `1px solid ${seconds < 300 ? 'var(--red)' : 'var(--border-card)'}`, color: seconds < 300 ? 'var(--red)' : 'var(--text-primary)', fontWeight: 700, fontFamily: 'monospace', fontSize: '1rem' }}>
+          <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>{answeredCount}/{total}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 6, background: seconds < 300 ? 'var(--error-light)' : 'var(--surface)', border: `1px solid ${seconds < 300 ? 'var(--error)' : 'var(--border)'}`, color: seconds < 300 ? 'var(--red)' : 'var(--text-primary)', fontWeight: 600, fontVariantNumeric: 'tabular-nums', fontSize: '0.95rem' }}>
             <Clock size={16} />{fmt(seconds)}
           </div>
           <button onClick={() => setSubmit(true)}
-            style={{ padding: '8px 18px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: '#fff', cursor: 'pointer', fontWeight: 700, fontSize: '0.85rem' }}>
+            className="btn btn-primary">
             Submit Test
           </button>
         </div>
       </div>
 
-      <h3 style={{ marginBottom: 16, color: 'var(--accent)' }}>{sec.name} — {sec.duration}</h3>
+      <h3 style={{ marginBottom: 16 }}>{sec.name} — {sec.duration}</h3>
 
       {sectionQs.map((q, i) => (
         <TestQuestion key={i} q={q} index={i} answered={answers[`${activeSection}-${q.id}`]} onAnswer={a => setAnswers(p => ({ ...p, [`${activeSection}-${q.id}`]: a }))} showResult={false} />
@@ -321,17 +313,17 @@ export default function MockTestSection() {
       {/* Navigation */}
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 20 }}>
         <button onClick={() => setActiveSection(s => Math.max(0, s - 1))} disabled={activeSection === 0}
-          style={{ padding: '10px 20px', borderRadius: 10, border: '1px solid var(--border-card)', background: 'transparent', color: activeSection === 0 ? 'var(--text-muted)' : 'var(--text-primary)', cursor: activeSection === 0 ? 'not-allowed' : 'pointer', fontWeight: 600 }}>
+          className="btn btn-secondary" style={{ opacity: activeSection === 0 ? 0.5 : 1 }}>
           ← Previous
         </button>
         {activeSection < sections.length - 1 ? (
           <button onClick={() => setActiveSection(s => s + 1)}
-            style={{ padding: '10px 20px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: '#fff', cursor: 'pointer', fontWeight: 700 }}>
+            className="btn btn-primary">
             Next Section →
           </button>
         ) : (
           <button onClick={() => setSubmit(true)}
-            style={{ padding: '10px 24px', borderRadius: 10, border: 'none', background: 'var(--green)', color: '#fff', cursor: 'pointer', fontWeight: 700 }}>
+            className="btn btn-primary">
             Submit & Finish ✓
           </button>
         )}

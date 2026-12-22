@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, RefreshCw, Key, Home, Settings } from 'lucide-react';
+import { AlertTriangle, RefreshCw, Key, Home, Clock, Lightbulb } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function ErrorSection({ error, section, onRetry }) {
@@ -29,9 +29,9 @@ export default function ErrorSection({ error, section, onRetry }) {
   };
 
   const getIcon = () => {
-    if (isApiKeyError) return '🔑';
-    if (isQuotaError) return '⚡';
-    return '⚠️';
+    if (isApiKeyError) return <Key size={26} strokeWidth={1.8} />;
+    if (isQuotaError) return <Clock size={26} strokeWidth={1.8} />;
+    return <AlertTriangle size={26} strokeWidth={1.8} />;
   };
 
   const getTitle = () => {
@@ -57,22 +57,19 @@ export default function ErrorSection({ error, section, onRetry }) {
 
       {/* Icon */}
       <div style={{
-        width: 72, height: 72, borderRadius: '50%',
-        background: isQuotaError ? 'rgba(255,180,0,0.1)' : 'rgba(255,107,107,0.1)',
-        border: `2px solid ${isQuotaError ? 'rgba(255,180,0,0.25)' : 'rgba(255,107,107,0.25)'}`,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontSize: '2rem', margin: '0 auto 20px',
+        color: titleColor, margin: '0 auto 14px',
       }}>
         {getIcon()}
       </div>
 
       {/* Title */}
-      <div style={{ color: titleColor, fontWeight: 700, fontSize: '1.25rem', marginBottom: 12 }}>
+      <div style={{ color: 'var(--text-primary)', fontWeight: 600, fontSize: '1.25rem', marginBottom: 8 }}>
         {getTitle()}
       </div>
 
       {/* Description */}
-      <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.75, marginBottom: 28 }}>
+      <div style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: 24 }}>
         {getDesc()}
       </div>
 
@@ -80,8 +77,7 @@ export default function ErrorSection({ error, section, onRetry }) {
       <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
 
         {/* Home button — always show */}
-        <button className="btn btn-ghost" onClick={handleHome}
-          style={{ border: '1px solid var(--border-card)', padding: '10px 18px' }}>
+        <button className="btn btn-ghost" onClick={handleHome}>
           <Home size={15} /> Back to Home
         </button>
 
@@ -102,8 +98,8 @@ export default function ErrorSection({ error, section, onRetry }) {
 
       {/* Quota tip */}
       {isQuotaError && (
-        <div style={{ marginTop: 20, padding: '12px 16px', borderRadius: 10, background: 'rgba(255,180,0,0.06)', border: '1px solid rgba(255,180,0,0.15)', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-          💡 <strong style={{ color: 'var(--yellow)' }}>Tip:</strong> Free-tier keys reset every minute.
+        <div style={{ marginTop: 20, padding: '12px 16px', borderRadius: 8, background: 'var(--warning-light)', border: '1px solid var(--warning-border)', fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+          <Lightbulb className="inline-icon" size={15} strokeWidth={1.8} color="var(--warning)" /><strong style={{ color: 'var(--yellow)' }}>Tip:</strong> Free-tier keys reset every minute.
           Wait 60s then retry — or get a new key at{' '}
           <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
             style={{ color: 'var(--teal)' }}>

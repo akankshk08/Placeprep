@@ -17,12 +17,11 @@ export default function ResumeHub() {
 
   return (
     <div>
-      <div className="tab-bar" style={{ maxWidth: 300, marginBottom: 20 }}>
+      <div className="tab-bar">
         {TABS.map(t => (
           <button key={t.id} className={`tab-btn ${tab === t.id ? 'active' : ''}`}
-            onClick={() => setTab(t.id)}
-            style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <t.icon size={13} /> {t.label}
+            onClick={() => setTab(t.id)}>
+            <t.icon size={16} /> {t.label}
           </button>
         ))}
       </div>

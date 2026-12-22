@@ -86,7 +86,7 @@ export default function ResumeBuilder() {
           <div className="card" style={{ marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <h3>Education</h3>
-              <button className="btn btn-ghost" style={{ padding: '5px 10px', fontSize: '0.78rem' }} onClick={() => addItem('education', EMPTY_EDUCATION)}><Plus size={14} /> Add</button>
+              <button className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.875rem' }} onClick={() => addItem('education', EMPTY_EDUCATION)}><Plus size={14} /> Add</button>
             </div>
             {resume.education.map((ed, i) => (
               <div key={i} className="resume-item-block">
@@ -97,7 +97,7 @@ export default function ResumeBuilder() {
                   <input className="form-input" placeholder="CGPA / Score" value={ed.score} onChange={e => updateItem('education', i, 'score', e.target.value)} />
                 </div>
                 {resume.education.length > 1 && (
-                  <button className="resume-remove-btn" onClick={() => removeItem('education', i)}><Trash2 size={13} /></button>
+                  <button className="resume-remove-btn" onClick={() => removeItem('education', i)}><Trash2 size={15} /></button>
                 )}
               </div>
             ))}
@@ -106,9 +106,9 @@ export default function ResumeBuilder() {
           <div className="card" style={{ marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <h3>Experience</h3>
-              <button className="btn btn-ghost" style={{ padding: '5px 10px', fontSize: '0.78rem' }} onClick={() => addItem('experience', EMPTY_EXPERIENCE)}><Plus size={14} /> Add</button>
+              <button className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.875rem' }} onClick={() => addItem('experience', EMPTY_EXPERIENCE)}><Plus size={14} /> Add</button>
             </div>
-            {resume.experience.length === 0 && <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>No experience added — click Add if you've had an internship or job.</p>}
+            {resume.experience.length === 0 && <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>No experience added — click Add if you've had an internship or job.</p>}
             {resume.experience.map((ex, i) => (
               <div key={i} className="resume-item-block">
                 <div className="grid-2">
@@ -117,7 +117,7 @@ export default function ResumeBuilder() {
                 </div>
                 <input className="form-input" placeholder="Duration (e.g. Jun 2024 - Aug 2024)" value={ex.duration} onChange={e => updateItem('experience', i, 'duration', e.target.value)} style={{ marginTop: 8 }} />
                 <textarea className="form-textarea" style={{ minHeight: 60, marginTop: 8 }} placeholder="What you did — one bullet per line" value={ex.description} onChange={e => updateItem('experience', i, 'description', e.target.value)} />
-                <button className="resume-remove-btn" onClick={() => removeItem('experience', i)}><Trash2 size={13} /></button>
+                <button className="resume-remove-btn" onClick={() => removeItem('experience', i)}><Trash2 size={15} /></button>
               </div>
             ))}
           </div>
@@ -125,7 +125,7 @@ export default function ResumeBuilder() {
           <div className="card" style={{ marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <h3>Projects</h3>
-              <button className="btn btn-ghost" style={{ padding: '5px 10px', fontSize: '0.78rem' }} onClick={() => addItem('projects', EMPTY_PROJECT)}><Plus size={14} /> Add</button>
+              <button className="btn btn-secondary" style={{ padding: '6px 12px', fontSize: '0.875rem' }} onClick={() => addItem('projects', EMPTY_PROJECT)}><Plus size={14} /> Add</button>
             </div>
             {resume.projects.map((pr, i) => (
               <div key={i} className="resume-item-block">
@@ -136,7 +136,7 @@ export default function ResumeBuilder() {
                 <input className="form-input" placeholder="Link (GitHub / live URL)" value={pr.link} onChange={e => updateItem('projects', i, 'link', e.target.value)} style={{ marginTop: 8 }} />
                 <textarea className="form-textarea" style={{ minHeight: 60, marginTop: 8 }} placeholder="What it does — one bullet per line" value={pr.description} onChange={e => updateItem('projects', i, 'description', e.target.value)} />
                 {resume.projects.length > 1 && (
-                  <button className="resume-remove-btn" onClick={() => removeItem('projects', i)}><Trash2 size={13} /></button>
+                  <button className="resume-remove-btn" onClick={() => removeItem('projects', i)}><Trash2 size={15} /></button>
                 )}
               </div>
             ))}
@@ -152,7 +152,7 @@ export default function ResumeBuilder() {
             <textarea className="form-textarea" style={{ minHeight: 70 }} placeholder="One per line — competitions, certifications, awards…" value={resume.achievements} onChange={e => update('achievements', e.target.value)} />
           </div>
 
-          <button className="btn btn-ghost" onClick={clearAll} style={{ fontSize: '0.8rem' }}><RotateCcw size={14} /> Clear All</button>
+          <button className="btn btn-ghost" onClick={clearAll} style={{ fontSize: '0.875rem' }}><RotateCcw size={14} /> Clear All</button>
         </div>
 
         {/* ── Preview column ── */}

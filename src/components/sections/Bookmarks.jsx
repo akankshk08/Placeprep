@@ -32,7 +32,7 @@ export default function Bookmarks() {
 
       {bookmarks.length === 0 ? (
         <div className="empty-state">
-          <div className="empty-state-icon">🔖</div>
+          <div className="empty-state-icon"><Bookmark className="inline-icon" size={16} /></div>
           <div className="empty-state-title">{state.bookmarks.length === 0 ? 'No bookmarks yet' : `No bookmarks in "${filter}"`}</div>
           <div className="empty-state-desc">
             Tap the bookmark icon on any interview, coding, or aptitude question to save it here with your own notes.
@@ -49,15 +49,13 @@ export default function Bookmarks() {
               <button
                 onClick={() => removeBookmark(b.id)}
                 title="Remove bookmark"
-                style={{ width: 28, height: 28, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 'var(--radius-xs)', background: 'transparent', border: '1px solid var(--border-card)', color: 'var(--text-muted)', cursor: 'pointer' }}
-                onMouseEnter={e => { e.currentTarget.style.color = 'var(--red)'; e.currentTarget.style.background = 'var(--red-dim)'; e.currentTarget.style.borderColor = 'transparent'; }}
-                onMouseLeave={e => { e.currentTarget.style.color = 'var(--text-muted)'; e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'var(--border-card)'; }}
+                className="resume-remove-btn" style={{ position: 'static', flexShrink: 0 }}
               >
                 <Trash2 size={13} />
               </button>
             </div>
 
-            <p style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: 8, lineHeight: 1.6 }}>{b.question}</p>
+            <p style={{ fontWeight: 600, fontSize: '0.925rem', marginBottom: 8, lineHeight: 1.6 }}>{b.question}</p>
             {b.answer && <div className="answer-text" style={{ marginBottom: 12 }}>{b.answer}</div>}
 
             <textarea

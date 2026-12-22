@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { ScanLine, Upload, FileText, AlertTriangle, CheckCircle, X, Loader } from 'lucide-react';
+import { ScanLine, Upload, FileText, AlertTriangle, CheckCircle, X, Loader, Wrench } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 // ── PDF Text Extractor (pdfjs-dist v4 compatible) ─────────────
@@ -42,12 +42,12 @@ function ScoreRing({ score, color }) {
         <circle cx={cx} cy={cy} r={r} fill="none" stroke={color} strokeWidth={10}
           strokeDasharray={`${filled} ${circ - filled}`}
           strokeLinecap="round"
-          style={{ transition: 'stroke-dasharray 1s ease' }}
+          style={{ transition: 'stroke-dasharray 0.2s ease' }}
         />
       </svg>
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontSize: '1.6rem', fontWeight: 800, color, fontFamily: 'Space Grotesk, sans-serif' }}>{score}</div>
-        <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', letterSpacing: '0.1em' }}>SCORE</div>
+        <div style={{ fontSize: '1.6rem', fontWeight: 600, color }}>{score}</div>
+        <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>SCORE</div>
       </div>
     </div>
   );
@@ -122,7 +122,7 @@ export default function ATSAnalysis() {
       <div className="card" style={{ marginBottom: 24 }}>
         <div style={{ display: 'flex', gap: 12, marginBottom: 16, alignItems: 'flex-end', flexWrap: 'wrap' }}>
           <div style={{ flex: 1, minWidth: 200 }}>
-            <label style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Target Role</label>
+            <label style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'block', marginBottom: 6 }}>Target Role</label>
             <input
               className="form-input"
               value={role}
@@ -131,10 +131,10 @@ export default function ATSAnalysis() {
             />
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
-            <button className={`btn ${mode === 'upload' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setMode('upload')} style={{ padding: '10px 16px' }}>
+            <button className={`btn ${mode === 'upload' ? 'btn-selected' : 'btn-secondary'}`} onClick={() => setMode('upload')} style={{ padding: '10px 16px' }}>
               <Upload size={15} /> Upload PDF
             </button>
-            <button className={`btn ${mode === 'paste' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setMode('paste')} style={{ padding: '10px 16px' }}>
+            <button className={`btn ${mode === 'paste' ? 'btn-selected' : 'btn-secondary'}`} onClick={() => setMode('paste')} style={{ padding: '10px 16px' }}>
               <FileText size={15} /> Paste Text
             </button>
           </div>
@@ -144,12 +144,12 @@ export default function ATSAnalysis() {
           <div>
             <div
               style={{
-                border: `2px dashed ${dragOver ? 'var(--accent)' : 'var(--border)'}`,
+                border: `1.5px dashed ${dragOver ? 'var(--primary)' : 'var(--border-strong)'}`,
                 borderRadius: 'var(--radius-lg)',
                 padding: '40px 24px',
                 textAlign: 'center',
                 cursor: 'pointer',
-                background: dragOver ? 'var(--accent-dim)' : 'var(--bg-secondary)',
+                background: dragOver ? 'var(--primary-light)' : 'var(--surface-secondary)',
                 transition: 'var(--transition)',
               }}
               onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
@@ -164,26 +164,26 @@ export default function ATSAnalysis() {
                 </div>
               ) : fileName ? (
                 <div>
-                  <div style={{ fontSize: '2.5rem', marginBottom: 8 }}>✅</div>
-                  <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>{fileName}</div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 4 }}>
+                  <CheckCircle size={30} color="var(--success)" style={{ marginBottom: 8 }} />
+                  <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>{fileName}</div>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 4 }}>
                     {resumeText.length} characters extracted · Click to change
                   </div>
                 </div>
               ) : (
                 <>
-                  <Upload size={36} style={{ color: 'var(--accent)', marginBottom: 14 }} />
-                  <div style={{ fontWeight: 700, marginBottom: 6, fontSize: '1rem' }}>Drop your resume PDF here</div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>or click to browse · PDF / TXT supported</div>
+                  <Upload size={28} style={{ color: 'var(--text-muted)', marginBottom: 10 }} />
+                  <div style={{ fontWeight: 600, marginBottom: 6, fontSize: '1rem' }}>Drop your resume PDF here</div>
+                  <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>or click to browse · PDF / TXT supported</div>
                 </>
               )}
             </div>
             {parseError && (
-              <div style={{ marginTop: 10, padding: '10px 14px', background: 'var(--red-dim)', border: '1px solid rgba(255,107,107,0.3)', borderRadius: 8, color: 'var(--red)', fontSize: '0.82rem', display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+              <div style={{ marginTop: 10, padding: '10px 14px', background: 'var(--red-dim)', border: '1px solid var(--error-border)', borderRadius: 8, color: 'var(--red)', fontSize: '0.9rem', display: 'flex', gap: 8, alignItems: 'flex-start' }}>
                 <AlertTriangle size={15} style={{ marginTop: 1, flexShrink: 0 }} />
                 <div>
                   {parseError}
-                  <button style={{ marginLeft: 8, fontSize: '0.8rem', color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
+                  <button style={{ marginLeft: 8, fontSize: '0.85rem', color: 'var(--accent)', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
                     onClick={() => { setMode('paste'); setParseError(''); }}>
                     Switch to paste mode →
                   </button>
@@ -199,7 +199,7 @@ export default function ATSAnalysis() {
             value={resumeText}
             onChange={(e) => setResumeText(e.target.value)}
             placeholder="Paste your full resume text here…&#10;&#10;Include all sections: Education, Experience, Projects, Skills, etc."
-            style={{ minHeight: 220, fontSize: '0.85rem', lineHeight: 1.7 }}
+            style={{ minHeight: 220, fontSize: '0.9rem', lineHeight: 1.7 }}
           />
         )}
 
@@ -215,7 +215,7 @@ export default function ATSAnalysis() {
         </button>
 
         {!resumeText.trim() && (
-          <div style={{ marginTop: 10, textAlign: 'center', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+          <div style={{ marginTop: 10, textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             Upload a PDF or paste your resume text to start analysis
           </div>
         )}
@@ -227,21 +227,21 @@ export default function ATSAnalysis() {
           <div className="card" style={{ marginBottom: 20 }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 24, textAlign: 'center' }}>
               <ScoreRing score={r.overallScore} color={verdictColor[r.verdict] || 'var(--accent)'} />
-              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: verdictColor[r.verdict], marginTop: 12 }}>{r.verdict}</div>
-              <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', maxWidth: 440, marginTop: 8, lineHeight: 1.7 }}>{r.summary}</div>
+              <div style={{ fontSize: '1.2rem', fontWeight: 600, color: verdictColor[r.verdict], marginTop: 12 }}>{r.verdict}</div>
+              <div style={{ fontSize: '0.925rem', color: 'var(--text-secondary)', maxWidth: 440, marginTop: 8, lineHeight: 1.7 }}>{r.summary}</div>
             </div>
-            <div className="grid-4">
+            <div className="grid-4 score-grid">
               {[
-                { label: 'ATS Friendly', val: r.atsFriendliness, color: 'var(--accent)' },
-                { label: 'Keyword Match', val: r.keywordMatch, color: 'var(--teal)' },
-                { label: 'Format', val: r.formatScore, color: 'var(--orange)' },
-                { label: 'Impact', val: r.impactScore, color: 'var(--pink)' },
+                { label: 'ATS Friendly', val: r.atsFriendliness },
+                { label: 'Keyword Match', val: r.keywordMatch },
+                { label: 'Format', val: r.formatScore },
+                { label: 'Impact', val: r.impactScore },
               ].map((sc) => (
                 <div key={sc.label} style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: sc.color }}>{sc.val}</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2 }}>{sc.label}</div>
+                  <div style={{ fontSize: '1.4rem', fontWeight: 600 }}>{sc.val}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 2 }}>{sc.label}</div>
                   <div className="progress-bar" style={{ marginTop: 8 }}>
-                    <div className="progress-fill" style={{ width: `${sc.val}%`, background: sc.color }} />
+                    <div className="progress-fill" style={{ width: `${sc.val}%` }} />
                   </div>
                 </div>
               ))}
@@ -250,50 +250,50 @@ export default function ATSAnalysis() {
 
           <div className="grid-2" style={{ marginBottom: 20 }}>
             <div className="card">
-              <h3 style={{ marginBottom: 14, color: 'var(--green)', display: 'flex', gap: 8, alignItems: 'center' }}>
-                <CheckCircle size={16} /> Matched Keywords
+              <h3 style={{ marginBottom: 14, display: 'flex', gap: 8, alignItems: 'center' }}>
+                <CheckCircle size={18} color="var(--success)" /> Matched Keywords
               </h3>
               <div className="chip-grid">
                 {r.matchedKeywords?.map((kw) => (
-                  <span key={kw} style={{ padding: '4px 10px', background: 'var(--green-dim)', border: '1px solid rgba(6,214,160,0.25)', borderRadius: 'var(--radius-full)', fontSize: '0.78rem', color: 'var(--green)' }}>{kw}</span>
+                  <span key={kw} className="badge badge-low">{kw}</span>
                 ))}
               </div>
             </div>
             <div className="card">
-              <h3 style={{ marginBottom: 14, color: 'var(--red)', display: 'flex', gap: 8, alignItems: 'center' }}>
-                <X size={16} /> Missing Keywords
+              <h3 style={{ marginBottom: 14, display: 'flex', gap: 8, alignItems: 'center' }}>
+                <X size={18} color="var(--error)" /> Missing Keywords
               </h3>
               <div className="chip-grid">
                 {r.missingKeywords?.map((kw) => (
-                  <span key={kw} style={{ padding: '4px 10px', background: 'var(--red-dim)', border: '1px solid rgba(255,107,107,0.25)', borderRadius: 'var(--radius-full)', fontSize: '0.78rem', color: 'var(--red)' }}>{kw}</span>
+                  <span key={kw} className="badge badge-high">{kw}</span>
                 ))}
               </div>
             </div>
           </div>
 
           <div className="card" style={{ marginBottom: 20 }}>
-            <h3 style={{ marginBottom: 16 }}>🔧 Improvement Suggestions</h3>
+            <h3 style={{ marginBottom: 16 }}><Wrench className="inline-icon" size={16} />Improvement Suggestions</h3>
             {r.improvements?.map((imp, i) => (
               <div key={i} style={{ display: 'flex', gap: 14, padding: '12px 0', borderBottom: i < r.improvements.length - 1 ? '1px solid var(--border-card)' : 'none' }}>
-                <span className={`badge ${priorityColor[imp.priority]}`} style={{ flexShrink: 0, marginTop: 2 }}>{imp.priority}</span>
+                <span className={`badge ${priorityColor[imp.priority]}`} style={{ alignSelf: 'flex-start', flexShrink: 0, marginTop: 2 }}>{imp.priority}</span>
                 <div>
-                  <div style={{ fontWeight: 600, fontSize: '0.875rem', marginBottom: 4 }}>{imp.section}: {imp.issue}</div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>→ {imp.fix}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.925rem', marginBottom: 4 }}>{imp.section}: {imp.issue}</div>
+                  <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>→ {imp.fix}</div>
                 </div>
               </div>
             ))}
           </div>
 
           {r.finalTip && (
-            <div style={{ padding: '16px 20px', background: 'linear-gradient(135deg, var(--accent-dim), var(--teal-dim))', border: '1px solid var(--border-hover)', borderRadius: 'var(--radius-md)', fontSize: '0.875rem', color: 'var(--text-primary)', lineHeight: 1.7 }}>
-              ⭐ <strong>Top Tip:</strong> {r.finalTip}
+            <div className="callout">
+              <strong>Top Tip:</strong> {r.finalTip}
             </div>
           )}
         </div>
       )}
 
       {r?.error && (
-        <div style={{ padding: '16px 20px', background: 'var(--red-dim)', border: '1px solid rgba(255,107,107,0.3)', borderRadius: 'var(--radius-md)', color: 'var(--red)', fontSize: '0.875rem' }}>
+        <div style={{ padding: '16px 20px', background: 'var(--red-dim)', border: '1px solid var(--error-border)', borderRadius: 'var(--radius-md)', color: 'var(--red)', fontSize: '0.925rem' }}>
           <AlertTriangle size={16} style={{ display: 'inline', marginRight: 8 }} />
           Analysis failed: {r.error}
         </div>

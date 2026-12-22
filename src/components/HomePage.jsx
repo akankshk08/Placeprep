@@ -1,15 +1,15 @@
 import React from 'react';
-import { Zap, Code2, Building2, FileText, Target, Youtube, CheckSquare, Key, AlertCircle, FilePlus2, Bookmark, ArrowRight } from 'lucide-react';
+import { Zap, Code2, Building2, FileText, Target, Youtube, CheckSquare, Key, Lock, FilePlus2, Bookmark, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import CompanySearch from './search/CompanySearch';
 
 const POPULAR = [
-  { name: 'Amazon', emoji: '📦' }, { name: 'Microsoft', emoji: '🪟' },
-  { name: 'Google', emoji: '🔍' }, { name: 'Meta', emoji: '👾' },
-  { name: 'TCS', emoji: '🏢' }, { name: 'Infosys', emoji: '💻' },
-  { name: 'Nvidia', emoji: '🎮' }, { name: 'Qualcomm', emoji: '📡' },
-  { name: 'Flipkart', emoji: '🛒' }, { name: 'Goldman Sachs', emoji: '💰' },
-  { name: 'Adobe', emoji: '🎨' }, { name: 'Wipro', emoji: '🌐' },
+  { name: 'Amazon' }, { name: 'Microsoft' },
+  { name: 'Google' }, { name: 'Meta' },
+  { name: 'TCS' }, { name: 'Infosys' },
+  { name: 'Nvidia' }, { name: 'Qualcomm' },
+  { name: 'Flipkart' }, { name: 'Goldman Sachs' },
+  { name: 'Adobe' }, { name: 'Wipro' },
 ];
 
 const HOW_IT_WORKS = [
@@ -19,12 +19,12 @@ const HOW_IT_WORKS = [
 ];
 
 const FEATURES = [
-  { icon: Building2, label: 'Company Intel', desc: 'Overview, products, hiring process', color: 'var(--accent)' },
-  { icon: Code2, label: 'DSA + CS Core', desc: 'DSA, OS, DBMS, CN topics', color: 'var(--orange)' },
-  { icon: FileText, label: 'Interview Prep', desc: 'Questions with model answers', color: 'var(--yellow)' },
-  { icon: Target, label: 'ATS Analyzer', desc: 'Score your resume for the role', color: 'var(--pink)' },
-  { icon: Youtube, label: 'Video Resources', desc: 'Curated, verified YouTube playlists', color: '#ef4444' },
-  { icon: CheckSquare, label: 'Progress Tracker', desc: 'Track your prep journey', color: 'var(--teal)' },
+  { icon: Building2, label: 'Company Intel', desc: 'Overview, products, hiring process' },
+  { icon: Code2, label: 'DSA + CS Core', desc: 'DSA, OS, DBMS, CN topics' },
+  { icon: FileText, label: 'Interview Prep', desc: 'Questions with model answers' },
+  { icon: Target, label: 'ATS Analyzer', desc: 'Score your resume for the role' },
+  { icon: Youtube, label: 'Video Resources', desc: 'Curated, verified YouTube playlists' },
+  { icon: CheckSquare, label: 'Progress Tracker', desc: 'Track your prep journey' },
 ];
 
 export default function HomePage() {
@@ -39,29 +39,14 @@ export default function HomePage() {
 
       {/* ── Continue where you left off ── */}
       {lastCompany && (
-        <div style={{
-          width: '100%', maxWidth: 680,
-          marginBottom: 20,
-          padding: '13px 20px',
-          background: 'rgba(79,142,247,0.07)',
-          border: '1px solid rgba(79,142,247,0.18)',
-          borderRadius: 14,
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          gap: 16, flexWrap: 'wrap',
-        }}>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: '1rem' }}>👋</span>
-            Continue preparing for{' '}
-            <strong style={{ color: 'var(--accent)' }}>{lastCompany}</strong>?
+        <div className="home-notice">
+          <div className="home-notice-text">
+            <span>
+              Continue preparing for{' '}
+              <strong>{lastCompany}</strong>?
+            </span>
           </div>
-          <button
-            onClick={() => setCompany(lastCompany)}
-            style={{
-              padding: '7px 18px', borderRadius: 8, border: 'none',
-              background: 'linear-gradient(135deg, #4f8ef7, #3b7de8)',
-              color: '#fff', cursor: 'pointer', fontWeight: 700, fontSize: '0.82rem',
-              display: 'flex', alignItems: 'center', gap: 6,
-            }}>
+          <button className="btn btn-secondary" onClick={() => setCompany(lastCompany)}>
             Continue →
           </button>
         </div>
@@ -69,24 +54,12 @@ export default function HomePage() {
 
       {/* ── API Key Warning (only if truly missing) ── */}
       {!hasKey && (
-        <div style={{
-          width: '100%', maxWidth: 680,
-          marginBottom: 28,
-          padding: '14px 20px',
-          background: 'rgba(239,68,68,0.08)',
-          border: '1px solid rgba(239,68,68,0.35)',
-          borderRadius: 14,
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          gap: 16, flexWrap: 'wrap',
-        }}>
-          <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
-            🔑 Add a Gemini API key to enable AI features.
+        <div className="home-notice home-notice-warning">
+          <div className="home-notice-text">
+            <Key size={17} strokeWidth={1.8} />
+            <span>Add a Gemini API key to enable AI features.</span>
           </div>
-          <button
-            onClick={toggleSettings}
-            style={{ padding: '8px 16px', borderRadius: 8, border: 'none',
-              background: 'linear-gradient(135deg,#7c3aed,#6d28d9)',
-              color: '#fff', cursor: 'pointer', fontWeight: 700, fontSize: '0.82rem' }}>
+          <button className="btn btn-secondary" onClick={toggleSettings}>
             Set API Key
           </button>
         </div>
@@ -94,14 +67,13 @@ export default function HomePage() {
 
       {/* Hero badge */}
       <div className="home-hero-badge">
-        <div className="pulse-dot" />
-        <Zap size={13} /> AI-Powered Placement Prep
+        <Zap size={14} strokeWidth={1.8} /> AI-Powered Placement Prep
       </div>
 
       {/* Headline */}
       <h1 className="home-hero-title">
         Crack Any Company's{' '}
-        <span className="highlight">Placement</span>{' '}
+        <span>Placement</span>{' '}
         with AI
       </h1>
 
@@ -114,7 +86,7 @@ export default function HomePage() {
       <CompanySearch isHome={true} />
 
       {/* How it works — the short version of "why this exists" */}
-      <div className="home-how" style={{ maxWidth: 780, width: '100%', alignSelf: 'center' }}>
+      <div className="home-how">
         {HOW_IT_WORKS.map((s, i) => (
           <div className="home-how-step" key={s.title}>
             <div className="home-how-num">{i + 1}</div>
@@ -127,14 +99,13 @@ export default function HomePage() {
       </div>
 
       {/* Popular companies */}
-      <div style={{ marginBottom: 64 }}>
-        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '0.1em', textAlign: 'center' }}>
+      <div className="home-section">
+        <div className="home-section-label">
           Popular Companies
         </div>
         <div className="home-popular">
           {POPULAR.map((c) => (
             <div key={c.name} className="home-popular-tag" onClick={() => setCompany(c.name)}>
-              <span>{c.emoji}</span>
               <span>{c.name}</span>
             </div>
           ))}
@@ -142,28 +113,28 @@ export default function HomePage() {
       </div>
 
       {/* Standalone tools — no company needed */}
-      <div style={{ maxWidth: 560, width: '100%', marginBottom: 44 }}>
+      <div className="home-section">
         <div className="grid-2">
-          <button className="feature-tile" style={{ '--tile-color': 'var(--teal)' }} onClick={() => setSection('resumeBuilder')}>
+          <button className="feature-tile" onClick={() => setSection('resumeBuilder')}>
             <div className="feature-tile-icon">
-              <FilePlus2 size={20} />
+              <FilePlus2 size={19} strokeWidth={1.8} />
             </div>
             <div className="feature-tile-body">
               <div className="feature-tile-title">
                 Resume Builder
-                <ArrowRight size={14} className="feature-tile-arrow" />
+                <ArrowRight size={16} strokeWidth={1.8} className="feature-tile-arrow" />
               </div>
               <div className="feature-tile-desc">Build &amp; download as PDF</div>
             </div>
           </button>
-          <button className="feature-tile" style={{ '--tile-color': 'var(--orange)' }} onClick={() => setSection('bookmarks')}>
+          <button className="feature-tile" onClick={() => setSection('bookmarks')}>
             <div className="feature-tile-icon">
-              <Bookmark size={20} />
+              <Bookmark size={19} strokeWidth={1.8} />
             </div>
             <div className="feature-tile-body">
               <div className="feature-tile-title">
                 Bookmarks
-                <ArrowRight size={14} className="feature-tile-arrow" />
+                <ArrowRight size={16} strokeWidth={1.8} className="feature-tile-arrow" />
               </div>
               <div className="feature-tile-desc">Saved questions &amp; notes</div>
             </div>
@@ -173,15 +144,15 @@ export default function HomePage() {
 
       {/* Feature grid — descriptive only: these live inside a company's workspace,
           so they're not clickable here. Search a company above to unlock them. */}
-      <div style={{ maxWidth: 820, width: '100%' }}>
-        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: 20, textTransform: 'uppercase', letterSpacing: '0.1em', textAlign: 'center' }}>
-          🔒 Unlocked Once You Search a Company
+      <div className="home-section">
+        <div className="home-section-label">
+          <Lock size={14} strokeWidth={1.8} /> Unlocked Once You Search a Company
         </div>
         <div className="grid-3">
           {FEATURES.map((f) => (
-            <div key={f.label} className="feature-tile feature-tile-static" style={{ '--tile-color': f.color }}>
+            <div key={f.label} className="feature-tile feature-tile-static">
               <div className="feature-tile-icon">
-                <f.icon size={20} />
+                <f.icon size={19} strokeWidth={1.8} />
               </div>
               <div className="feature-tile-body">
                 <div className="feature-tile-title">{f.label}</div>

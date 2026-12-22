@@ -82,16 +82,9 @@ export default function Sidebar() {
           <div className="sidebar-company-name">{state.company}</div>
         </div>
       ) : (
-        <div style={{
-          margin: '10px 12px 8px',
-          padding: '11px 14px',
-          borderRadius: 10,
-          background: 'rgba(255,255,255,0.02)',
-          border: '1px solid rgba(255,255,255,0.05)',
-          display: 'flex', alignItems: 'center', gap: 8
-        }}>
-          <GraduationCap size={14} color="var(--text-muted)" />
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+        <div className="sidebar-empty">
+          <GraduationCap size={16} strokeWidth={1.8} />
+          <span>
             Search a company to start
           </span>
         </div>
@@ -110,38 +103,16 @@ export default function Sidebar() {
             return (
               <div
                 key={id}
-                className={`sidebar-item ${isActive ? 'active' : ''}`}
+                className={`sidebar-item ${isActive ? 'active' : ''} ${isDisabled ? 'disabled' : ''}`}
                 onClick={() => !isDisabled && handleClick(id)}
-                style={{
-                  opacity: isDisabled ? 0.35 : 1,
-                  cursor: isDisabled ? 'not-allowed' : 'pointer',
-                }}
               >
-                <Icon
-                  className="icon"
-                  size={15}
-                  strokeWidth={isActive ? 2.2 : 1.8}
-                />
-                <span style={{ flex: 1, fontSize: '0.82rem' }}>{label}</span>
+                <Icon className="icon" size={17} strokeWidth={1.8} />
+                <span style={{ flex: 1 }}>{label}</span>
 
                 {/* Loading spinner */}
-                {isLoading && (
-                  <div style={{
-                    width: 14, height: 14, borderRadius: '50%',
-                    border: '1.5px solid rgba(79,142,247,0.3)',
-                    borderTopColor: 'var(--accent)',
-                    animation: 'spin 0.7s linear infinite',
-                    flexShrink: 0,
-                  }} />
-                )}
+                {isLoading && <div className="sidebar-item-spinner" />}
                 {/* Loaded dot */}
-                {isLoaded && !isLoading && (
-                  <div style={{
-                    width: 5, height: 5, borderRadius: '50%',
-                    background: 'var(--teal)', flexShrink: 0,
-                    opacity: 0.7,
-                  }} />
-                )}
+                {isLoaded && !isLoading && <div className="sidebar-item-loaded" />}
               </div>
             );
           })}
@@ -150,8 +121,6 @@ export default function Sidebar() {
           {gi < NAV_ITEMS.length - 1 && <div className="sidebar-divider" />}
         </div>
       ))}
-
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </aside>
     </>
   );
